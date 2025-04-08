@@ -26,6 +26,7 @@ a {
 }
 
 main {
+    padding: 35px;
     padding-left: 15px;
     padding-right: 15px;
 }
@@ -88,6 +89,37 @@ nav a:hover {
     text-decoration: underline;
 }
 /* navigation css end */
+
+/* index page css start */
+#welcomeSection {
+    background-color: #0086b3;
+    border-radius: 20px;
+    text-align: center;
+    display: flex;
+}
+
+#welcome {
+    font-size: 300%;
+    font-weight: 600;
+    margin: auto;
+    width: 50%;
+    color: #e6f9ff;
+}
+
+#aboutUs {
+    width: 50%;
+    background-color: #e6f9ff;
+    border-radius: 20px;
+    text-align: justify;
+    border: 3px solid #0086b3;
+}
+
+#aboutUs p {
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+/* index page css end */
 
 /* form css start */
 form {
