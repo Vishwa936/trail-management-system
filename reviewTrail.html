@@ -1,0 +1,43 @@
+<!--Name: Vishwa Raval Student_Id: 22083462-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review and Rate Trails </title>
+<link rel="stylesheet" type="text/css" href="css/style.css">
+<style>
+  span {
+    color: red;
+    font-weight: bold;
+  }
+</style>
+
+</head>
+<body>
+  <h1>Review and Rate Trails</h1>
+  <form id="reviewTrail" method="post" action="https://twaaut.cdms.westernsydney.edu.au/twainfo/form.asp">
+    <label for="trail_name">Trail Name (required):</label>
+    <input type="text" id="trail_name" name="trail_name" required> <br><br>
+
+   
+      <legend>Rating<span>*</span>:</legend>
+      <label><input type="radio" name="rating" value="1" required> 1</label>
+      <label><input type="radio" name="rating" value="2"> 2</label>
+      <label><input type="radio" name="rating" value="3"> 3</label>
+      <label><input type="radio" name="rating" value="4"> 4</label>
+      <label><input type="radio" name="rating" value="5"> 5</label>
+   
+    <div>
+    <label for="review_comment">Review Comment:</label>
+    <textarea id="review_comment" name="review_comment" rows="4" cols="40" placeholder="Share your experience..."></textarea><br><br>
+    </div>
+
+    <div style="text-align: center;">
+      <input type="submit" value="Submit Review">
+    </div>
+
+
+  </form>
+</body>
+</html>
