@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Comment Form</title>
+</head>
+<body>
+    <header>
+        <a href="index.html" id="website-name">[Name of Website]</a>
+        <div>
+            <a href="" id="loginLink">Login / Register</a>
+            <figure>
+                <a href="">
+                    <img src="images/default-profile-pic.png" alt="profile picture">
+                    <figcaption>Profile</figcaption>
+                </a>
+            </figure> 
+        </div>
+    </header>
+
+    <nav>
+        <a href="index.html">Home Page</a>
+        <a href="">Trail Search & Filtering</a>
+        <a href="">Trail Review & Rating</a>
+        <a href="">Trail Submission</a>
+        <a href="comment.html">Comment Form</a>
+        <a href="">Trail Approval</a>
+        <a href="">User Management</a>
+        <a href="">Reported Content Review</a>
+    </nav>
+
+    <main>
+        <h1>Comment Form</h1>
+
+        <form action="" method="post">
+            <label for="trailName">Trail Name: </label>
+            <select name="trailName" id="trailName" required>
+                <option value="">Select Trail</option>
+                <option value="trail1">Trail 1</option>
+                <option value="trail2">Trail 2</option>
+                <option value="trail3">Trail 3</option>
+                <option value="trail4">Trail 4</option>
+            </select><br>
+
+            <label for="commentText">Comment Text: </label>
+            <textarea name="commentText" id="commentText" required></textarea><br>
+
+            <input type="submit" value="Submit">
+        </form>
+    </main>
+</body>
+</html>
