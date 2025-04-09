@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Trail Approval Form</title>
+<link rel="stylesheet" href="AdminApproval.css">
+</head>
+
+<body>
+<div class="form-container">
+    <h1>Admin Trail Approval Form</h1>
+    <form>
+        <lable form="trailName">Trail Name <span>*</span></lable>
+        <input type="text" id="trailName" name="trailName" required>
+
+        <lable for="editTrail">Edit Submitted Trail Data<span>*</span></lable>
+        <textarea id="editTrail" name="ediTrail" rows="4" required></textarea>
+
+        <lable for="approvalStatus">Approval Status<span>*</span></lable>
+        <select id="approvalStatus" name="approvalStatus" required>
+            <option value="">-- Select Status--</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+        
+        <lable for="adminComments">Admin Comments</lable>
+        <textarea id="submit"></textarea>
+
+        <button type="submit">Send for Approval</button>
+
+    </form>
+</div>
+</body>
+</html>
