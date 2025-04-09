@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>HTML5 Minimal Template</title>
+</head>
+<body>
+    <h2>User Profile Form</h2>
+
+    <form action="#" method="POST">
+        <!--Screen Name-->
+        <p>Screen Name <input type="text" name="screen_name"></p>
+        <!--Profile Picture-->
+        <p>Profile Picture <input type="file" name="image" accept="image/*"></p>
+        <!--Location-->
+        <p>Location <input type="text" name="location"></p>
+        <!--Bio-->
+        <p>Bio <input type="text" name="bio"></p>
+        <!--Activity Preference-->
+        <p>Activity Preference <br>
+            <input type="checkbox" name="activity[]" value="Hiking" id="Hiking">
+            <label for="Hiking">Hiking</label><br>
+            <input type="checkbox" name="activity[]" value="Biking" id="Biking">
+            <label for="Biking">Biking</label>
+        </p>
+        <!--Preferred Difficulty-->
+        <p>Preferred Difficulty <br>
+            <input type="checkbox" name="difficulty[]" value="Beginner" id="beginner">
+            <label for="beginner">Beginner</label><br>
+            <input type="checkbox" name="difficulty[]" value="Intermediate" id="intermediate">
+            <label for="intermediate">Intermediate</label><br>
+            <input type="checkbox" name="difficulty[]" value="Advanced" id="advance">
+            <label for="advance">Advanced</label>
+        </p>
+        <!--Favourite Trail Type-->
+        </p>Favourite Trail Type <br>
+        <input type="checkbox" name="trail[]" value="Loop" id="Loop">
+            <label for="Loop">Loop</label><br>
+            <input type="checkbox" name="trail[]" value="Out & Back" id="OutBack">
+            <label for="OutBack">Out & Back</label><br>
+            <input type="checkbox" name="trail[]" value="Point-to-Point" id="PointToPoint">
+            <label for="PointToPoint">Point-to-Point</label>
+        </p>
+        <p><input type="submit" value="Submit Profile"></p>
+    </form>
+</body>
+
+</html>
