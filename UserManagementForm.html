@@ -1,39 +1,72 @@
 <!DOCTYPE html>
 <html>
-<head>
-<title>User Management Form</title>
-<link rel="stylesheet" href="UserManagement.css">
-</head>
-<body>
-    <div class="userFormWrapper">
-        <h1>User Management Form</h1>
-        <form>
-            <div class="form-group">
-                <lable for="username">Username<span>*</span></lable>
-                <input type="text" id="username" name="username" required>
-            </div>
-      
-            <div class="form-group">
-              <label for="status">User Status <span>*</span></label>
-              <select id="status" name="status" required>
-                <option value="">-- Select Status --</option>
-                <option value="active">Active</option>
-                <option value="suspended">Suspended</option>
-                <option value="banned">Banned</option>
-              </select>
-            </div>
-      
-            <div class="form-group">
-              <label for="reason">Reason for Suspension/Ban (Optional)</label>
-              <textarea id="reason" name="reason" rows="3"></textarea>
-            </div>
-      
-            <div class="form-group">
-              <label for="notes">Admin Notes (Optional)</label>
-              <textarea id="notes" name="notes" rows="3"></textarea>
-            </div>
-      
-            <button type="submit">UPDATE USER</button>
 
-        </form>
+<head>
+  <title>User Management Form</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <a href="index.html" id="website-logo"><img src="images/website_logo.png" alt="website logo"></a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="searchTrail.html">Search</a>
+      <a href="reviewTrail.html">Rating</a>
+      <a href="addTrail.html">Add Trail</a>
+      <a href="comment.html">Comment</a>
+      <a href="AdminTrailApprovalForm.html">Trail Approval</a>
+      <a href="UserManagementForm.html">User Management</a>
+      <a href="ReportedContentForm.html">Reported Content</a>
+    </nav>
+
+    <div>
+      <div id="loginSection">
+        <a href="userLoginForm.html" id="loginLink">Login</a>
+        <a href="userRegistrationForm.html" id="registerLink">Register</a>
+      </div>
+      <figure>
+        <a href="userProfileForm.html" id="profileLink">
+          <img src="images/default-profile-pic.png" alt="profile picture">
+          <figcaption>Profile</figcaption>
+        </a>
+      </figure>
     </div>
+  </header>
+
+  <main>
+    <h1>User Management Form</h1>
+    <form>
+      <div class="form-group">
+        <lable for="username">Username<span>*</span></lable>
+        <input type="text" id="username" name="username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="status">User Status <span>*</span></label>
+        <select id="status" name="status" required>
+          <option value="">-- Select Status --</option>
+          <option value="active">Active</option>
+          <option value="suspended">Suspended</option>
+          <option value="banned">Banned</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="reason">Reason for Suspension/Ban (Optional)</label>
+        <textarea id="reason" name="reason" rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Admin Notes (Optional)</label>
+        <textarea id="notes" name="notes" rows="3"></textarea>
+      </div>
+
+      <button type="submit">UPDATE USER</button>
+
+    </form>
+  </main>
+</body>
+
+</html>
