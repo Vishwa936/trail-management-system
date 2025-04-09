@@ -34,50 +34,84 @@ main {
 
 /* header css start */
 header {
-    border: 1px solid black;
+    border-bottom: 2px solid #0086b3;
     display: flex;
     height: 140px;
 }
 
-#website-name {
-    font-size: 200%;
-    margin: auto;
-}
-
 header div {
     display: flex;
-    height: max-content;
 }
 
-header div a:hover {
+#profileLink:hover {
     text-decoration: underline;
 }
 
-#loginLink {
-    margin-top: 15px;
-}
-
-figure {
-    margin: 10px;
-    margin-left: 15px;
-}
-
 header img {
-    width: 50px;
     height: auto;
     border-radius: 50%;
+}
+
+#website-logo {
+    padding: 15px;
+}
+
+#website-logo img {
+    width: 100px;
+}
+
+#profileLink img {
+    width: 50px;
+}
+
+#loginSection {
+    background-color: #0086b3;
+    border-radius: 20px;
+    height: max-content;
+    margin-top: 20px;
+}
+
+#loginLink, #registerLink {
+    padding: 10px;
+    border-radius: 20px;
+    margin: auto;
+    font-weight: 600;
+}
+
+#loginLink {
+    color: #e6f9ff;
+}
+
+#loginLink:hover {
+    opacity: 0.8;
+    background-color: #e6f9ff;
+    color: #0086b3;
+    text-decoration: underline;
+}
+
+#registerLink {
+    background-color: #e6f9ff;
+    color: #0086b3;
+    border: 3px solid #0086b3;
+}
+
+#registerLink:hover {
+    opacity: 0.8;
+    background-color: #0086b3;
+    color: #e6f9ff;
+    border: 3px solid #e6f9ff;
+    text-decoration: underline;
 }
 /* header css end */
 
 /* navigation css start */
 nav {
     display: flex;
-    border: 1px solid black;
-    background-color: rgb(236, 235, 235);
+    margin: auto;
+    margin-left: 0;
 }
 
 nav a {
-    border-left: 1px solid black;
     padding-top: 10px;
     padding-bottom: 10px;
     padding-left: 15px;
@@ -85,8 +119,10 @@ nav a {
 }
 
 nav a:hover {
-    background-color: lightgray;
+    background-color: #e6f9ff;
     text-decoration: underline;
+    border: 2px solid #0086b3;
+    border-radius: 20px;
 }
 /* navigation css end */
 
@@ -99,7 +135,7 @@ nav a:hover {
 }
 
 #welcome {
-    font-size: 300%;
+    font-size: 280%;
     font-weight: 600;
     margin: auto;
     width: 50%;
