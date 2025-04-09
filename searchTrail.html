@@ -1,43 +1,76 @@
 <!--Name: Vishwa Raval Student_Id: 22083462-->
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Review and Rate Trails </title>
-<link rel="stylesheet" type="text/css" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review and Rate Trails </title>
+    <link rel="stylesheet" type="text/css" href="css/style.css">
 </head>
+
 <body>
-    <h1>Search and Filter Trails</h1>
-    <form id="searchTrail" method="post" action="https://twaaut.cdms.westernsydney.edu.au/twainfo/form.asp">
-        <label for="trail_name">Trail Name (optional):</label>
-        <input type="text" id="trail_name" name="trail_name" placeholder="Enter trail name"> <br><br>
+    <header>
+        <a href="index.html" id="website-logo"><img src="images/website_logo.png" alt="website logo"></a>
 
-        <label for="location">Location (optional):</label>
-        <input type="text" id="location" name="location" placeholder="Enter location"><br><br>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="searchTrail.html">Search</a>
+            <a href="reviewTrail.html">Rating</a>
+            <a href="addTrail.html">Add Trail</a>
+            <a href="comment.html">Comment</a>
+            <a href="AdminTrailApprovalForm.html">Trail Approval</a>
+            <a href="UserManagementForm.html">User Management</a>
+            <a href="ReportedContentForm.html">Reported Content</a>
+        </nav>
 
-        <label for="difficulty">Difficulty Level (optional):</label>
-        <select id="difficulty" name="difficulty" >
-            <option value="Beginner">Beginner</option>
-            <option value="Intermediate">Intermediate</option>
-            <option value="Advanced">Advanced</option>
-        </select><br><br>
-
-        <label for="min_distance">Distance Range (km) (optional):</label>
         <div>
-        <input type="number" id="min_distance" name="min_distance" placeholder="Min" min="0" step="0.1">
-        <input type="number" id="max_distance" name="max_distance" placeholder="Max" min="0" step="0.1">
-        </div><br><br>
+            <div id="loginSection">
+                <a href="userLoginForm.html" id="loginLink">Login</a>
+                <a href="userRegistrationForm.html" id="registerLink">Register</a>
+            </div>
+            <figure>
+                <a href="userProfileForm.html" id="profileLink">
+                    <img src="images/default-profile-pic.png" alt="profile picture">
+                    <figcaption>Profile</figcaption>
+                </a>
+            </figure>
+        </div>
+    </header>
 
-        <label for="trail_type">Trail Type (optional):</label>
-        <select id="trail_type" name="trail_type" >
-            <option value="Loop">Loop</option>
-            <option value="Out & Back">Out & Back</option>
-            <option value="Point-to-Point">Point-to-Point</option>
-        </select><br><br>
+    <main>
+        <h1>Search and Filter Trails</h1>
+        <form id="searchTrail" method="post" action="https://twaaut.cdms.westernsydney.edu.au/twainfo/form.asp">
+            <label for="trail_name">Trail Name (optional):</label>
+            <input type="text" id="trail_name" name="trail_name" placeholder="Enter trail name"> <br><br>
 
-        <input type="submit" value="Search Trails">
+            <label for="location">Location (optional):</label>
+            <input type="text" id="location" name="location" placeholder="Enter location"><br><br>
 
-    </form>
+            <label for="difficulty">Difficulty Level (optional):</label>
+            <select id="difficulty" name="difficulty">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+            </select><br><br>
+
+            <label for="min_distance">Distance Range (km) (optional):</label>
+            <div>
+                <input type="number" id="min_distance" name="min_distance" placeholder="Min" min="0" step="0.1">
+                <input type="number" id="max_distance" name="max_distance" placeholder="Max" min="0" step="0.1">
+            </div><br><br>
+
+            <label for="trail_type">Trail Type (optional):</label>
+            <select id="trail_type" name="trail_type">
+                <option value="Loop">Loop</option>
+                <option value="Out & Back">Out & Back</option>
+                <option value="Point-to-Point">Point-to-Point</option>
+            </select><br><br>
+
+            <input type="submit" value="Search Trails">
+
+        </form>
+    </main>
 </body>
+
 </html>

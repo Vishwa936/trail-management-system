@@ -1,34 +1,64 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-<title>Admin Trail Approval Form</title>
-<link rel="stylesheet" href="AdminApproval.css">
+    <title>Admin Trail Approval Form</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-<div class="form-container">
-    <h1>Admin Trail Approval Form</h1>
-    <form>
-        <lable form="trailName">Trail Name <span>*</span></lable>
-        <input type="text" id="trailName" name="trailName" required>
+    <header>
+        <a href="index.html" id="website-logo"><img src="images/website_logo.png" alt="website logo"></a>
 
-        <lable for="editTrail">Edit Submitted Trail Data<span>*</span></lable>
-        <textarea id="editTrail" name="ediTrail" rows="4" required></textarea>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="searchTrail.html">Search</a>
+            <a href="reviewTrail.html">Rating</a>
+            <a href="addTrail.html">Add Trail</a>
+            <a href="comment.html">Comment</a>
+            <a href="AdminTrailApprovalForm.html">Trail Approval</a>
+            <a href="UserManagementForm.html">User Management</a>
+            <a href="ReportedContentForm.html">Reported Content</a>
+        </nav>
 
-        <lable for="approvalStatus">Approval Status<span>*</span></lable>
-        <select id="approvalStatus" name="approvalStatus" required>
-            <option value="">-- Select Status--</option>
-            <option value="pending">Pending</option>
-            <option value="approved">Approved</option>
-            <option value="Rejected">Rejected</option>
-        </select>
-        
-        <lable for="adminComments">Admin Comments</lable>
-        <textarea id="submit"></textarea>
+        <div>
+            <div id="loginSection">
+                <a href="userLoginForm.html" id="loginLink">Login</a>
+                <a href="userRegistrationForm.html" id="registerLink">Register</a>
+            </div>
+            <figure>
+                <a href="userProfileForm.html" id="profileLink">
+                    <img src="images/default-profile-pic.png" alt="profile picture">
+                    <figcaption>Profile</figcaption>
+                </a>
+            </figure>
+        </div>
+    </header>
 
-        <button type="submit">Send for Approval</button>
+    <main>
+        <h1>Admin Trail Approval Form</h1>
+        <form>
+            <lable form="trailName">Trail Name <span>*</span></lable>
+            <input type="text" id="trailName" name="trailName" required>
 
-    </form>
-</div>
+            <lable for="editTrail">Edit Submitted Trail Data<span>*</span></lable>
+            <textarea id="editTrail" name="ediTrail" rows="4" required></textarea>
+
+            <lable for="approvalStatus">Approval Status<span>*</span></lable>
+            <select id="approvalStatus" name="approvalStatus" required>
+                <option value="">-- Select Status--</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+
+            <lable for="adminComments">Admin Comments</lable>
+            <textarea id="submit"></textarea>
+
+            <button type="submit">Send for Approval</button>
+
+        </form>
+    </main>
 </body>
+
 </html>
