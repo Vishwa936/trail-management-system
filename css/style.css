@@ -128,12 +128,14 @@ form {
     margin: auto;
     width: 80%;
     border-radius: 20px;
+    justify-content: space-between;
 }
 
 textarea, input, select {
     padding: 10px;
     width: 45%;
-    border-radius: 20px;
+    border-radius: 0.5rem;
+    margin-top: 15px;
 }
 
 textarea:focus, select:focus, input:focus {
@@ -157,5 +159,9 @@ input[type="submit"] {
     width: auto;
     background-color: #0086b3;
     color: #e6f9ff;
+}
+
+.section1 {
+    width: 50%;
 }
 /* form css end */
