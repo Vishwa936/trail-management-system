@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Reported Content Form</title>
+<link rel="stylesheet" href="ReportedContent.css"
+</head>
+<body>
+    <div class="report-form-container">
+        <h2>Reported Content Review Form</h2>
+        <form>
+          <div class="form-section">
+            <label for="content-type">Reported Content Type <span>*</span></label>
+            <select id="content-type" name="content-type" required>
+              <option value="">-- Select Content Type --</option>
+              <option value="trail">Trail</option>
+              <option value="review">Review</option>
+              <option value="comment">Comment</option>
+              <option value="profile">User Profile</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+    
+          <div class="form-section">
+            <label for="reported-content">Reported Content <span>*</span></label>
+            <textarea id="reported-content" name="reported-content" rows="4" required></textarea>
+          </div>
+    
+          <div class="form-section">
+            <label for="report-reason">Reason for Report <span>*</span></label>
+            <select id="report-reason" name="report-reason" required>
+              <option value="">-- Select Reason --</option>
+              <option value="inappropriate">Inappropriate Content</option>
+              <option value="spam">Spam</option>
+              <option value="off-topic">Off-topic</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+    
+          <div class="form-section">
+            <label for="admin-decision">Admin Decision <span>*</span></label>
+            <select id="admin-decision" name="admin-decision" required>
+              <option value="">-- Select Decision --</option>
+              <option value="remove">Remove</option>
+              <option value="retain">Retain</option>
+              <option value="no-action">No Action Required</option>
+            </select>
+          </div>
+    
+          <button type="submit">SUBMIT REVIEW</button>
+        </form>
+      </div>
+    </body>
+    </html>
