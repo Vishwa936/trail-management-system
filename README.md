@@ -72,7 +72,7 @@ Detail any relevant instructions that the marker will need to follow to set up y
 ### Brief user guide for using the application.
 #### Landing Page
 
--
+- index.html
 
 #### Main web pages and their purpose
 
