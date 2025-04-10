@@ -46,12 +46,18 @@
       <input type="text" id="trail_name" name="trail_name" required> <br><br>
 
 
-      <legend>Rating<span>*</span>:</legend>
-      <label><input type="radio" name="rating" value="1" required> 1</label>
-      <label><input type="radio" name="rating" value="2"> 2</label>
-      <label><input type="radio" name="rating" value="3"> 3</label>
-      <label><input type="radio" name="rating" value="4"> 4</label>
-      <label><input type="radio" name="rating" value="5"> 5</label>
+      <fieldset>
+        <div class="rating-group">
+          <legend style="margin: 0;">Rating<span>*</span>:</legend>
+          <div class="rating">
+            <input type="radio" name="rating" id="star5" value="5" required><label for="star5">★</label>
+            <input type="radio" name="rating" id="star4" value="4"><label for="star4">★</label>
+            <input type="radio" name="rating" id="star3" value="3"><label for="star3">★</label>
+            <input type="radio" name="rating" id="star2" value="2"><label for="star2">★</label>
+            <input type="radio" name="rating" id="star1" value="1"><label for="star1">★</label>
+          </div>
+        </div>
+      </fieldset>
 
       <div>
         <label for="review_comment">Review Comment:</label>
