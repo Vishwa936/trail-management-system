@@ -3,17 +3,61 @@
 ## Brief Project Documentation
 Add the required details as listed in the Project Specification
 
-### Group Name:
+### Project Title
+#### Outdoor Adventure & Hike Tracker Web Application
 
--
+### Project Overview
+The Outdoor Adventure & Hike Tracker is a web-based platform designed for outdoor enthusiasts, particularly those who enjoy mountain biking and bushwalking. The application allows users to record, share, and explore trail experiences. It aims to build a community where users can discover new trails, share photos and reviews, and receive personalised recommendations based on their activity history and preferences.
+
+### Target User Group
+
+ The primary users of this application are:
+
+1. Outdoor adventure seekers, including hikers and mountain bikers.
+
+2. Users who wish to track their trail activity and view others’ experiences.
+
+3. Admin users responsible for moderation and content quality.
+
+### Core Features
+- **Trail Logging**: Users can add trail details including location, difficulty, distance, and type.
+
+- **Photo Upload**: Users can attach images to their trail logs or reviews.
+
+- **Rating & Reviews**: Users can rate trail difficulty and share insights via comments.
+
+- **Trail Search & Filters**: Search by trail name or apply filters such as location, distance, and difficulty.
+
+- **Personalised Recommendations**: Suggestions based on user preferences, past activities, and popular trails.
+
+- **Achievement Badges**: Earn badges such as "First Hike Logged" or "Mountain Climber".
+
+- **Trail Discovery**: Users can browse and explore trails without needing an account.
+
+### User Access and Permissions
+- **Guest Users**: Can view trail information, reviews, and ratings.
+- **Registered Users**:
+- Add new trails.
+- Submit reviews and photos.
+- Manage personal profile (view activity history, achievements).
+- Receive trail recommendations.
+- Like/dislike reviews.
+
+- **Admin Users**:
+- Approve or reject new trail submissions.
+- Review and moderate reported content (spam, offensive comments, etc.).
+- Manage user accounts (e.g., suspend users if necessary).
+### Group Name: PAR Group-15
+
+
 
 ### Group Member List:
 List the **names** and **Student ID** for each team member.
 
-1. **Student 1**:
-2. **Student 2**:
-3. **Student 3**:
-4. **Student 4**:
+1. **Student 1**: Meerab Khan, Student Id: 22175817
+2. **Student 2**: Vishwa Raval, Student Id: 22083462
+3. **Student 3**: Favour Tom, Student Id: 22110922
+4. **Student 4**: Chansi Chauhan, Student Id: 22138707
 ----  
 
 ### Installation and setup instructions.

@@ -7,12 +7,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Review and Rate Trails </title>
   <link rel="stylesheet" type="text/css" href="css/style.css">
-  <style>
-    span {
-      color: red;
-      font-weight: bold;
-    }
-  </style>
 
 </head>
 
@@ -26,38 +20,44 @@
       <a href="reviewTrail.html">Rating</a>
       <a href="addTrail.html">Add Trail</a>
       <a href="comment.html">Comment</a>
-      <a href="AdminTrailApprovalForm.html">Trail Approval</a>
-      <a href="UserManagementForm.html">User Management</a>
-      <a href="ReportedContentForm.html">Reported Content</a>
-    </nav>
+      <a href="adminTrailApproval.html">Trail Approval</a>
+      <a href="userManagement.html">User Management</a>
+      <a href="reportedContent.html">Reported Content</a>
+  </nav>
 
-    <div>
+  <div>
       <div id="loginSection">
-        <a href="userLoginForm.html" id="loginLink">Login</a>
-        <a href="userRegistrationForm.html" id="registerLink">Register</a>
+          <a href="userLogin.html" id="loginLink">Login</a>
+          <a href="userRegistration.html" id="registerLink">Register</a>
       </div>
       <figure>
-        <a href="userProfileForm.html" id="profileLink">
-          <img src="images/default-profile-pic.png" alt="profile picture">
-          <figcaption>Profile</figcaption>
-        </a>
+          <a href="userProfile.html" id="profileLink">
+              <img src="images/default-profile-pic.png" alt="profile picture">
+              <figcaption>Profile</figcaption>
+          </a>
       </figure>
-    </div>
+  </div>
   </header>
 
   <main>
     <h1>Review and Rate Trails</h1>
     <form id="reviewTrail" method="post" action="https://twaaut.cdms.westernsydney.edu.au/twainfo/form.asp">
-      <label for="trail_name">Trail Name (required):</label>
+      <label for="trail_name">Trail Name<span>*</span>:</label>
       <input type="text" id="trail_name" name="trail_name" required> <br><br>
 
 
-      <legend>Rating<span>*</span>:</legend>
-      <label><input type="radio" name="rating" value="1" required> 1</label>
-      <label><input type="radio" name="rating" value="2"> 2</label>
-      <label><input type="radio" name="rating" value="3"> 3</label>
-      <label><input type="radio" name="rating" value="4"> 4</label>
-      <label><input type="radio" name="rating" value="5"> 5</label>
+      <fieldset>
+        <div class="rating-group">
+          <legend style="margin: 0;">Rating<span>*</span>:</legend>
+          <div class="rating">
+            <input type="radio" name="rating" id="star5" value="5" required><label for="star5">★</label>
+            <input type="radio" name="rating" id="star4" value="4"><label for="star4">★</label>
+            <input type="radio" name="rating" id="star3" value="3"><label for="star3">★</label>
+            <input type="radio" name="rating" id="star2" value="2"><label for="star2">★</label>
+            <input type="radio" name="rating" id="star1" value="1"><label for="star1">★</label>
+          </div>
+        </div>
+      </fieldset>
 
       <div>
         <label for="review_comment">Review Comment:</label>
@@ -65,9 +65,9 @@
           placeholder="Share your experience..."></textarea><br><br>
       </div>
 
-      <div style="text-align: center;">
+     
         <input type="submit" value="Submit Review">
-      </div>
+      
 
 
     </form>

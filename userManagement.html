@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management </title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <a href="index.html" id="website-logo"><img src="images/website_logo.png" alt="website logo"></a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="searchTrail.html">Search</a>
+      <a href="reviewTrail.html">Rating</a>
+      <a href="addTrail.html">Add Trail</a>
+      <a href="comment.html">Comment</a>
+      <a href="adminTrailApproval.html">Trail Approval</a>
+      <a href="userManagement.html">User Management</a>
+      <a href="reportedContent.html">Reported Content</a>
+  </nav>
+
+  <div>
+      <div id="loginSection">
+          <a href="userLogin.html" id="loginLink">Login</a>
+          <a href="userRegistration.html" id="registerLink">Register</a>
+      </div>
+      <figure>
+          <a href="userProfile.html" id="profileLink">
+              <img src="images/default-profile-pic.png" alt="profile picture">
+              <figcaption>Profile</figcaption>
+          </a>
+      </figure>
+  </div>
+  </header>
+
+  <main>
+    <h1>User Management </h1>
+    <form>
+        <section class="section1">
+        <label for="username">Username<span>*</span></label>
+        <input type="text" id="username" name="username" required>
+      
+
+      
+        <label for="status">User Status <span>*</span></label>
+        <select id="status" name="status" required>
+          <option value="">-- Select Status --</option>
+          <option value="active">Active</option>
+          <option value="suspended">Suspended</option>
+          <option value="banned">Banned</option>
+        </select>
+      
+
+      
+        <label for="reason">Reason for Suspension/Ban (Optional)</label>
+        <textarea id="reason" name="reason" rows="3"></textarea>
+      
+
+      
+        <label for="notes">Admin Notes (Optional)</label>
+        <textarea id="notes" name="notes" rows="3"></textarea>
+      </section>
+      
+
+      <input type="submit" value="Update user">
+
+    </form>
+  </main>
+</body>
+
+</html>
