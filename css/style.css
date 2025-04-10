@@ -201,4 +201,8 @@ input[type="submit"] {
 .section1 {
     width: 50%;
 }
+span {
+    color: red;
+    font-weight: bold;
+  }
 /* form css end */
