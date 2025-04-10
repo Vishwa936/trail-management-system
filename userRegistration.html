@@ -42,11 +42,11 @@
     <h1>User Registration </h1>
     <form action="#" method="POST">
       <!--Username-->
-      <p> Username/Email<span>*</span>: <input type="email" name="email" required></p>
+      <label for="username"> Username/Email<span>*</span>:</label> <input type="email" name="email" id="username"  required>
       <!--Password-->
-      <p>Password<span>*</span>:<input type="password" name="password" required></p>
+      <label for="password">Password<span>*</span>:</label><input type="password" name="password" id="password" required>
       <!--Password Confirmation-->
-      <p>Confirm Password<span>*</span>: <input type="password" name="passconfirm" required></p>
+      <label for="passconfirm">Confirm Password<span>*</span>:</label><input type="password" name="passconfirm"  id="passconfirm"   required>
       <input type="submit" value="Register">
     </form>
   </main>

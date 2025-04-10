@@ -42,13 +42,14 @@
 
         <form action="#" method="POST">
             <!--Screen Name-->
-            <p>Screen Name <input type="text" name="screen_name"></p>
+            <label for="screen_name">Screen Name</label> <input type="text" name="screen_name" id="screen_name">
             <!--Profile Picture-->
-            <p>Profile Picture <input type="file" name="image" accept="image/*"></p>
+            <label for="image">Profile Picture</label> <input type="file" name="image" id="image" accept="image/*">
             <!--Location-->
-            <p>Location <input type="text" name="location"></p>
+            <label for="location">Location </label><input type="text" name="location" id="location">
             <!--Bio-->
-            <p>Bio <input type="text" name="bio"></p>
+            <label for="bio">Bio</label>
+            <textarea id="bio" name="bio" rows="4" cols="40" placeholder="Add your Bio here..."></textarea><br><br>
             <!--Activity Preference-->
             <p>Activity Preference <br>
                 <input type="checkbox" name="activity[]" value="Hiking" id="Hiking">
