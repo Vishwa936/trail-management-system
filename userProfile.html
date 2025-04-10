@@ -41,6 +41,7 @@
         <h1>User Profile </h1>
 
         <form action="#" method="POST">
+            <section class="section1">
             <!--Screen Name-->
             <label for="screen_name">Screen Name</label> <input type="text" name="screen_name" id="screen_name">
             <!--Profile Picture-->
@@ -48,8 +49,7 @@
             <!--Location-->
             <label for="location">Location </label><input type="text" name="location" id="location">
             <!--Bio-->
-            <label for="bio">Bio</label>
-            <textarea id="bio" name="bio" rows="4" cols="40" placeholder="Add your Bio here..."></textarea><br><br>
+            <label for="bio">Bio</label><textarea id="bio" name="bio" rows="4" cols="40" placeholder="Add your Bio here..."></textarea><br><br>
             <!--Activity Preference-->
             <p>Activity Preference <br>
                 <input type="checkbox" name="activity[]" value="Hiking" id="Hiking">
@@ -75,6 +75,7 @@
             <input type="checkbox" name="trail[]" value="Point-to-Point" id="PointToPoint">
             <label for="PointToPoint">Point-to-Point</label>
             </p>
+            </section>
             <input type="submit" value="Submit Profile">
         </form>
     </main>

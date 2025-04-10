@@ -41,6 +41,7 @@
     <main>
         <h1>Add Trail </h1>
         <form id="addTrail" method="post" action="https://twaaut.cdms.westernsydney.edu.au/twainfo/form.asp">
+            <section class="section1">
             <label for="trail_name">Trail Name<span>*</span>:</label>
             <input type="text" id="trail_name" name="trail_name" required><br><br>
 
@@ -61,7 +62,8 @@
 
             <label for="elevation">Elevation Gain (m)<span>*</span>:</label>
             <input type="number" id="elevation" name="elevation" required><br><br>
-
+            </section>
+            <section class="section1">
             <label for="difficulty">Difficulty Level<span>*</span>:</label>
             <select id="difficulty" name="difficulty" required>
                 <option value="">--Level--</option>
@@ -102,6 +104,7 @@
 
             <label for="notes">User Notes (optional):</label><br>
             <textarea id="notes" name="notes" rows="4" cols="50"></textarea><br><br>
+            </section>
             <div style="text-align: center;">
             <input type="submit" value="Submit Trail">
             </div>
