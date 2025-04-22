@@ -65,9 +65,9 @@ function validateTime(obj,msg) {
     return;
   }
 
-  //function to validate user notes
+  //function to validate user notes, parrameters like obj and msg can be added for code reusability
   function validateUserNotes() {
-    var notes = document.getElementById('notes').value;
+    var notes = document.getElementById('notes').value.trim();
     var error = document.getElementById('noteError');
     var regExpression = /^[A-Za-z0-9\s.,-]+$/; // Learned from Youtube https://youtu.be/9RksQ5YT7FM?si=YwiTByuPgsyt7f6w, so that it  contain any alphanumeric(A-z or a-z), space(\s), full stop(.), comma(,), and hyphen(-)
   
