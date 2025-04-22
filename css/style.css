@@ -198,9 +198,11 @@ input[type="submit"] {
     color: #e6f9ff;
 }
 
-/* .section1 {
-    width: 75%;
-} */
+.error-msg {
+    font-size: 85%;
+    font-weight: 100;
+}
+
 span {
     color: red;
     font-weight: bold;
