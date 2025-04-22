@@ -76,15 +76,17 @@
             </select><br><br>
 
             <label for="trail_type">Trail Type<span>*</span>:</label>
-            <select id="trail_type" name="trail_type" required>
+            <select id="trail_type" name="trail_type" required onblur="validateTrailType()">
                 <option value="">--Trail Type--</option>
                 <option value="Loop">Loop</option>
                 <option value="Out & Back">Out & Back</option>
                 <option value="Point-to-Point">Point-to-Point</option>
             </select><br><br>
+            <span id="trailTypeError" style="color: red; font-size: 0.9em;"></span>
 
             <label for="estimated_time">Estimated Time (hours)<span>*</span>:</label>
-            <input type="number" id="estimated_time" name="estimated_time" required><br><br>
+            <input type="number" id="estimated_time" name="estimated_time" required onblur="validateTime(this,getElementById('timeError'))"><br><br>
+            &nbsp;<span class="error-msg" id="timeError"></span><br><br>
 
             <label>Trail Conditions (optional):</label><br>
             <input type="checkbox" name="conditions" value="Muddy"> Muddy
@@ -106,7 +108,8 @@
             <input type="file" id="photos" name="photos" multiple><br><br>
 
             <label for="notes">User Notes (optional):</label><br>
-            <textarea id="notes" name="notes" rows="4" cols="50"></textarea><br><br>
+            <textarea id="notes" name="notes" rows="4" cols="50" onblur="validateUserNotes()"></textarea><br><br>
+            &nbsp;<span class="error-msg" id="error2"></span>
             </section>
             <div style="text-align: center;">
             <input type="submit" value="Submit Trail">
