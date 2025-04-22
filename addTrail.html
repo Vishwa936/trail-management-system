@@ -44,12 +44,12 @@
         <form id="addTrail" method="post" action="https://twaaut.cdms.westernsydney.edu.au/twainfo/form.asp">
             <section class="section1">
             <label for="trail_name">Trail Name<span>*</span>:</label>
-            <input type="text" id="trail_name" name="trail_name" required onblur="checkTrailName()"><br>
-            <span id="trail_name-error" class="error-msg"></span><br>
+            <input type="text" id="trail_name" name="trail_name" required onblur="checkAlphanumericEtc(this)"><br>
+            <span data-for="trail_name" class="error-msg"></span><br>
 
             <label for="location">Location<span>*</span>:</label>
-            <input type="text" id="location" name="location" required onblur="checkTrailLocation()"><br>
-            <span id="location-error" class="error-msg"></span><br>
+            <input type="text" id="location" name="location" required onblur="checkAlphanumericEtc(this)"><br>
+            <span data-for="location" class="error-msg"></span><br>
 
             <label for="gps">GPS Coordinates (optional):</label>
             <input type="text" id="gps" name="gps" placeholder="Latitude, Longitude"><br><br>
