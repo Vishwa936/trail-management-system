@@ -35,3 +35,50 @@ function checkTrailLocation() {
         location_input.style.border = "1px solid red";
     }
 }
+
+//function to validate time
+function validateTime(obj,msg) {
+    var val = obj.value;
+    if(val==0){
+        msg.innerHTML = "Estimated time must be greater than 0"
+    } else if (val<0) {
+        msg.innerHTML = "Estimated time must be a positive number..";
+    }
+    else
+        msg.innerHTML = "";
+    
+    return;
+  }
+
+  // function to validate trail type
+  function validateTrailType() {
+    var trailType = document.getElementById('trail_type');
+    var error = document.getElementById('trailTypeError');
+  
+    if (trailType.value === "") {
+      error.innerHTML = "Please select a trail type.";
+     
+    } else {
+      error.innerHTML = "";
+
+    }
+    return;
+  }
+
+  //function to validate user notes
+  function validateUserNotes() {
+    var notes = document.getElementById('notes').value;
+    var error = document.getElementById('error2');
+    var regExpression = /^[A-Za-z0-9\s.,-]+$/; // Learned from Youtube https://youtu.be/9RksQ5YT7FM?si=YwiTByuPgsyt7f6w, so that it  contain any alphanumeric(A-z or a-z), space(\s), full stop(.), comma(,), and hyphen(-)
+  
+    if (notes !== "" && !regExpression.test(notes)) {
+      error.innerHTML = "Only letters, numbers, spaces, periods, commas, and hyphens are allowed.";
+      return false;
+    } else {
+      error.innerHTML = "";
+      return true;
+    }
+  }
+  
+  
+  
