@@ -41,7 +41,7 @@
 
     <main>
         <h1>Add Trail </h1>
-        <form id="addTrail" method="post" action="https://twaaut.cdms.westernsydney.edu.au/twainfo/form.asp">
+        <form id="addTrail" method="post" action="https://twaaut.cdms.westernsydney.edu.au/twainfo/form.asp" novalidate>
             <section class="section1">
             <label for="trail_name">Trail Name<span>*</span>:</label>
             <input type="text" id="trail_name" name="trail_name" required onblur="checkTrailName()"><br>
@@ -82,7 +82,7 @@
                 <option value="Out & Back">Out & Back</option>
                 <option value="Point-to-Point">Point-to-Point</option>
             </select><br><br>
-            <span id="trailTypeError" style="color: red; font-size: 0.9em;"></span><br><br>
+            <span id="trailTypeError"  class="error-msg"></span><br><br>
 
             <label for="estimated_time">Estimated Time (hours)<span>*</span>:</label>
             <input type="number" id="estimated_time" name="estimated_time" required onblur="validateTime(this,getElementById('timeError'))"><br><br>
