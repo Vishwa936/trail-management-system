@@ -16,6 +16,11 @@ function checkAlphanumericEtc(field) {
     }
 }
 
+// function for checking input value for [-90 to 90] format
+function checkLatLongFormat(field) {
+    
+}
+
 //function to validate time
 function validateTime(obj,msg) {
     var val = obj.value;
