@@ -16,6 +16,24 @@ function checkAlphanumericEtc(field) {
     }
 }
 
+// function for checking input value for [-90 to 90] format
+function checkLatLongFormat(field) {
+    var user_input = field.value;
+    var error_msg = document.querySelector(`.error-msg[data-for='${field.name}']`);
+    const input_values = user_input.split(" ");
+    var lat = input_values[0];
+    var to = input_values[1];
+    var long = input_values[2];
+
+    if (input_values.length == 3 && to == "to" && !isNaN(Number(lat)) && !isNaN(Number(long)) || user_input.length == 0) {
+        error_msg.innerHTML = "";
+        field.style.border = "none";
+    } else {
+        error_msg.innerHTML = "Please enter the GPS Coordinates in the format [-90 to 90]."
+        field.style.border = "1px solid red";
+    }
+}
+
 //function to validate time
 function validateTime(obj,msg) {
     var val = obj.value;
