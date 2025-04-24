@@ -44,31 +44,31 @@
         <form id="addTrail" method="post" action="https://twaaut.cdms.westernsydney.edu.au/twainfo/form.asp" onsubmit="return validateForm(this);" novalidate>
             <section class="section1">
             <label for="trail_name">Trail Name<span>*</span>:</label>
-            <input type="text" id="trail_name" name="trail_name" required onblur="checkAlphanumericEtc(this)"><br>
+            <input type="text" id="trail_name" name="trail_name" required onblur="checkAlphanumericEtc(this)" onchange="checkAlphanumericEtc(this)"><br>
             <span data-for="trail_name" class="error-msg"></span><br>
 
             <label for="location">Location<span>*</span>:</label>
-            <input type="text" id="location" name="location" required onblur="checkAlphanumericEtc(this)"><br>
+            <input type="text" id="location" name="location" required onblur="checkAlphanumericEtc(this)" onchange="checkAlphanumericEtc(this)"><br>
             <span data-for="location" class="error-msg"></span><br>
 
             <label for="gps">GPS Coordinates (optional):</label>
-            <input type="text" id="gps" name="gps" placeholder="[latitude] to [longitude]" onblur="checkLatLongFormat(this)"><br>
+            <input type="text" id="gps" name="gps" placeholder="[latitude] to [longitude]" onblur="checkLatLongFormat(this)" onchange="checkLatLongFormat(this)"><br>
             <span data-for="gps" class="error-msg"></span><br>
 
             <label for="start_point">Trail Start Point (optional):</label>
-            <input type="text" id="start_point" name="start_point" onblur="checkAlphanumericEtc(this)"><br>
+            <input type="text" id="start_point" name="start_point" onblur="checkAlphanumericEtc(this)" onchange="checkAlphanumericEtc(this)"><br>
             <span data-for="start_point" class="error-msg"></span><br>
 
             <label for="end_point">Trail End Point (optional):</label>
-            <input type="text" id="end_point" name="end_point" onblur="checkAlphanumericEtc(this)"><br>
+            <input type="text" id="end_point" name="end_point" onblur="checkAlphanumericEtc(this)" onchange="checkAlphanumericEtc(this)"><br>
             <span data-for="end_point" class="error-msg"></span><br>
 
             <label for="distance">Distance (km)<span>*</span>:</label>
-            <input type="number" id="distance" name="distance" min="0" required onblur="checkFloatNumber(this)"><br>
+            <input type="number" id="distance" name="distance" min="0" required onblur="checkFloatNumber(this)" onchange="checkFloatNumber(this)"><br>
             <span data-for="distance" class="error-msg"></span><br>
 
             <label for="elevation">Elevation Gain (m)<span>*</span>:</label>
-            <input type="number" id="elevation" name="elevation" min="0" required onblur="checkFloatNumber(this)"><br>
+            <input type="number" id="elevation" name="elevation" min="0" required onblur="checkFloatNumber(this)" onchange="checkFloatNumber(this)"><br>
             <span data-for="elevation" class="error-msg"></span><br>
             </section>
             <section class="section1">
