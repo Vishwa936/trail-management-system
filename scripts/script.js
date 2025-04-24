@@ -18,7 +18,17 @@ function checkAlphanumericEtc(field) {
 
 // function to check if user input is float and positive
 function checkFloatNumber(field) {
-    
+    var user_input = field.value;
+    var error_msg = document.querySelector(`.error-msg[data-for='${field.name}']`);
+
+    if (!isNaN(Number(user_input)) && user_input >= 0 || user_input.length == 0) {
+        error_msg.innerHTML = "";
+        field.style.border = "none";
+    }
+    else {
+        error_msg.innerHTML = "Only positive numbers/decimals are allowed";
+        field.style.border = "1px solid red";
+    }
 }
 
 //function to validate time
