@@ -41,7 +41,7 @@
 
     <main>
         <h1>Add Trail </h1>
-        <form id="addTrail" method="post" action="https://twaaut.cdms.westernsydney.edu.au/twainfo/form.asp" novalidate>
+        <form id="addTrail" method="post" action="https://twaaut.cdms.westernsydney.edu.au/twainfo/form.asp" onsubmit="validateForm(this)" novalidate>
             <section class="section1">
             <label for="trail_name">Trail Name<span>*</span>:</label>
             <input type="text" id="trail_name" name="trail_name" required onblur="checkAlphanumericEtc(this)"><br>
