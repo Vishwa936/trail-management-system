@@ -61,10 +61,12 @@
             <input type="text" id="end_point" name="end_point"><br><br>
 
             <label for="distance">Distance (km)<span>*</span>:</label>
-            <input type="number" id="distance" name="distance" required><br><br>
+            <input type="number" id="distance" name="distance" required onblur="checkFloatNumber(this)"><br>
+            <span data-for="distance" class="error-msg"></span><br>
 
             <label for="elevation">Elevation Gain (m)<span>*</span>:</label>
-            <input type="number" id="elevation" name="elevation" required><br><br>
+            <input type="number" id="elevation" name="elevation" required onblur="checkFloatNumber(this)"><br>
+            <span data-for="elevation" class="error-msg"></span><br>
             </section>
             <section class="section1">
             <label for="difficulty">Difficulty Level<span>*</span>:</label>

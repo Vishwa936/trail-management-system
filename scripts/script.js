@@ -16,6 +16,11 @@ function checkAlphanumericEtc(field) {
     }
 }
 
+// function to check if user input is float and positive
+function checkFloatNumber(field) {
+    
+}
+
 //function to validate time
 function validateTime(obj,msg) {
     var val = obj.value;
