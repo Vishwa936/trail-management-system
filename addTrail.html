@@ -56,10 +56,12 @@
             <span data-for="gps" class="error-msg"></span><br>
 
             <label for="start_point">Trail Start Point (optional):</label>
-            <input type="text" id="start_point" name="start_point"><br><br>
+            <input type="text" id="start_point" name="start_point" onblur="checkAlphanumericEtc(this)"><br>
+            <span data-for="start_point" class="error-msg"></span><br>
 
             <label for="end_point">Trail End Point (optional):</label>
-            <input type="text" id="end_point" name="end_point"><br><br>
+            <input type="text" id="end_point" name="end_point" onblur="checkAlphanumericEtc(this)"><br>
+            <span data-for="end_point" class="error-msg"></span><br>
 
             <label for="distance">Distance (km)<span>*</span>:</label>
             <input type="number" id="distance" name="distance" required><br><br>
