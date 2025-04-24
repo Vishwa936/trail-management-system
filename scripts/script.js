@@ -28,6 +28,8 @@ function checkFloatNumber(field) {
     }
     else {
         error_msg.innerHTML = "Only positive numbers/decimals are allowed";
+    }
+}
 
 // function for checking input value for [-90 to 90] format
 function checkLatLongFormat(field) {
