@@ -31,18 +31,17 @@ function validateTime(obj,msg) {
   }
 
   // function to validate trail type
-  function validateTrailType() {
-    var trailType = document.getElementById('trail_type');
-    var error = document.getElementById('trailTypeError');
+  function validateSelect(field) {
+    var user_input = field.value;
+    var error = document.querySelector(`.error-msg[data-for='${field.name}']`);
   
-    if (trailType.value === "") {
-      error.innerHTML = "Please select a trail type.";
-     
+    if (user_input === "") {
+      error.innerHTML = "Please select an option.";
+      field.style.border = "1px solid red";
     } else {
       error.innerHTML = "";
-
+      field.style.border = "none";
     }
-    return;
   }
 
   //function to validate user notes, parrameters like obj and msg can be added for code reusability
