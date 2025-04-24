@@ -30,7 +30,7 @@ function validateTime(obj,msg) {
     return;
   }
 
-  // function to validate trail type
+  // function to validate selection from selection fields
   function validateSelect(field) {
     var user_input = field.value;
     var error = document.querySelector(`.error-msg[data-for='${field.name}']`);
