@@ -92,5 +92,33 @@ function validateTime(obj,msg) {
     }
   }
   
-  
+  function validateForm(theForm){
+    var valid = true;            //assume the form is valid to start with
+    for (var i = 0; i < theForm.length; i++) {
+
+        if(theForm[i].attributes["required"]) {
+    
+          if(theForm[i].value == "") {
+            valid = false;
+            theForm[i].style.border = '1px solid #ff0000';
+          } else {
+            theForm[i].style.border = '1px solid #ccc';
+          }
+          if(theForm[i].type == "radio") {
+            radiosContainer = document.querySelector(".radios");
+            if(theForm[theForm[i].name].value == "") {
+              valid = false;
+              radiosContainer.style.color = "red";
+            } else {
+              radiosContainer.style.color = "black";
+            }
+          }
+    
+        }
+        
+      }
+      return valid;
+
+}
+
   
