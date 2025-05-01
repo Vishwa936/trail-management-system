@@ -8,7 +8,7 @@ form.addEventListener('sumbit', function (event){
 
     //Validate Admin Comments 
     if (adminComments.value.trim() === ''){
-        showError(admincomments, "Admin Comments is required."):
+        showError(admincomments, "Admin Comments is required.");
         valid = false;
     }
 
