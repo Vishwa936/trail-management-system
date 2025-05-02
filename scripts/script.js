@@ -121,4 +121,51 @@ function validateTime(obj,msg) {
 
 }
 
-  
+// function for validate email
+function validateEmail() {
+  const emailInput = document.getElementById("email");
+  const email = emailInput.value.trim();
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const emailError = document.getElementById("emailError");
+
+  if (!emailPattern.test(email)) {
+    emailError.textContent = "Please enter a valid email address.";
+    emailInput.style.border = "1px solid red";
+  } else {
+    emailError.textContent = "";
+    emailInput.style.border = "none";
+  }
+}
+
+// function for validate password
+function validatePassword() {
+  const passwordInput = document.getElementById("password");
+  const password = passwordInput.value;
+  const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^()\-\[\]])[A-Za-z\d!@#$%^()\-\[\]\S]{10,}$/;
+  const passwordError = document.getElementById("passwordError");
+
+  if (!passwordPattern.test(password)) {
+    passwordError.textContent = "Password must be at least 10 characters, include uppercase, lowercase, number, special character (!@#$%^()-), and contain no spaces.";
+    passwordInput.style.border = "1px solid red";
+  } else {
+    passwordError.textContent = "";
+    passwordInput.style.border = "none";
+  }
+}
+
+// function for validate confirm password
+function validateConfirmPassword() {
+  const confirmPasswordInput = document.getElementById("confirmPassword");
+  const passwordInput = document.getElementById("password");
+  const password = passwordInput.value;
+  const confirmPassword = confirmPasswordInput.value;
+  const confirmPasswordError = document.getElementById("confirmPasswordError");
+
+  if (password !== confirmPassword) {
+    confirmPasswordError.textContent = "The Password must match.";
+    confirmPasswordInput.style.border = "1px solid red";
+  } else {
+    confirmPasswordError.textContent = "";
+    confirmPasswordInput.style.border = "none";
+  }
+}

@@ -1,22 +1,31 @@
 document.addEventListener('DOMContentLoaded', function () {
     const form = document.querySelector('form'); 
-    const approvalStatusInput = document.getElementById('approval-status');
+    const approvalStatusInput = document.getElementById('approvalStatus');
     
-    form.addEventListener('sumbit', function (e) {
-        const status = approvalStatusInput.ariaValueMax.trim();
+    form.addEventListener('submit', function (e) {
+        const status = approvalStatusInput.value.trim();
         const validPattern= /^[a-zA-Z0-9\s.,-]+$/;
+        const allowedStatuses = ['pending', 'approved', 'rejected']; 
 
-        id (!validPattern.test(status)) {
+        approvalStatusInput.style.border = '';
+
+        let isValid = true;
+
+        if (!validPattern.test(status)) {
             alert('Approval status can only contain letters, numbers, spaces, periods, comma, and hyphens.');
-            e.preventDefault();
-            return;
+            approvalStatusInput.style.border = '2px solid red'; 
+            isValid = false; 
         }
 
-        const allowedStatuses = ['pending', 'approved', 'rejected']; 
 
         if (!allowedStatuses.includes(status.toLowerCase())) {
             alert('Approval Status must be either "Pending", "Approved", or "Rejected".');
-            e.preventDefault();
+            approvalStatusInput.style.border = '2px solid red'; 
+            isValid = false;
+        }
+
+        if (!isValid) {e.preventDefault();
+
         }
     });
 });
