@@ -1,31 +1,32 @@
-document.addEventListener('DOMContentLoaded', function () {
-    const form = document.querySelector('form'); 
-    const approvalStatusInput = document.getElementById('approvalStatus');
-    
-    form.addEventListener('submit', function (e) {
-        const status = approvalStatusInput.value.trim();
-        const validPattern= /^[a-zA-Z0-9\s.,-]+$/;
-        const allowedStatuses = ['pending', 'approved', 'rejected']; 
+function validateTrailName() {
+    const trailName = document.getElementById('trailName'); 
+    if (trailName.ariaValueMax.trim() === ''){
+        trailName.style.border = '1px solid red';
+        return false;
+    } else {
+        trailName.style.border = '1px solid #ccc';
+        return true;
+    }
+}
 
-        approvalStatusInput.style.border = '';
+function validateEditTrail(){
+    const editTrail = document.getElementById('editTrail');
+    if (editTrail.value.trim() === '') {
+        editTrail.style.border = '1px solid red'; 
+        return false; 
+    } else {
+        editTrail.style.border = '1px solid #ccc';
+        return true;
+    }
+}
 
-        let isValid = true;
-
-        if (!validPattern.test(status)) {
-            alert('Approval status can only contain letters, numbers, spaces, periods, comma, and hyphens.');
-            approvalStatusInput.style.border = '2px solid red'; 
-            isValid = false; 
-        }
-
-
-        if (!allowedStatuses.includes(status.toLowerCase())) {
-            alert('Approval Status must be either "Pending", "Approved", or "Rejected".');
-            approvalStatusInput.style.border = '2px solid red'; 
-            isValid = false;
-        }
-
-        if (!isValid) {e.preventDefault();
-
-        }
-    });
-});
+function validateApprovalStatus() {
+    const approvalStatus = document.getElementById{'approvalStatus'};
+    if (approvalStatus.value === '') {
+        approvalStatus.style.border = '1px solid red';
+        return false; 
+    } else {
+        approvalStatus.style.border = '1px solid #ccc';
+        return true;
+    }
+}
