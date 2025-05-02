@@ -52,8 +52,9 @@
             <span data-for="location" class="error-msg"></span><br>
 
             <label for="gps">GPS Coordinates (optional):</label>
-            <input type="text" id="gps" name="gps" placeholder="[latitude] to [longitude]" onblur="checkLatLongFormat(this)" onchange="checkLatLongFormat(this)"><br>
-            <span data-for="gps" class="error-msg"></span><br>
+            <input type="text" id="gps" name="gps" placeholder="[latitude, longitude]" onblur="checkLatLongFormat(this)" onchange="checkLatLongFormat(this)">
+            <p id="gpsFormatMsg">Enter GPS coordinates in the format (latitude, longitude). <br> Latitude must be between -90 and 90, and longitude between -180 and 180.</p>
+            <span data-for="gps" class="error-msg"></span><br><br>
 
             <label for="start_point">Trail Start Point (optional):</label>
             <input type="text" id="start_point" name="start_point" onblur="checkAlphanumericEtc(this)" onchange="checkAlphanumericEtc(this)"><br>
