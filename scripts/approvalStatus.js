@@ -21,7 +21,7 @@ function validateEditTrail(){
 }
 
 function validateApprovalStatus() {
-    const approvalStatus = document.getElementById{'approvalStatus'};
+    const approvalStatus = document.getElementById('approvalStatus');
     if (approvalStatus.value === '') {
         approvalStatus.style.border = '1px solid red';
         return false; 
