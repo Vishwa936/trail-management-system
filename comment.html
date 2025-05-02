@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Comment </title>
+</head>
+
+<body>
+    <header>
+        <a href="index.html" id="website-logo"><img src="images/website_logo.png" alt="website logo"></a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="searchTrail.html">Search</a>
+            <a href="reviewTrail.html">Rating</a>
+            <a href="addTrail.html">Add Trail</a>
+            <a href="comment.html">Comment</a>
+            <a href="adminTrailApproval.html">Trail Approval</a>
+            <a href="userManagement.html">User Management</a>
+            <a href="reportedContent.html">Reported Content</a>
+        </nav>
+
+        <div>
+            <div id="loginSection">
+                <a href="userLogin.html" id="loginLink">Login</a>
+                <a href="userRegistration.html" id="registerLink">Register</a>
+            </div>
+            <figure>
+                <a href="userProfile.html" id="profileLink">
+                    <img src="images/default-profile-pic.png" alt="profile picture">
+                    <figcaption>Profile</figcaption>
+                </a>
+            </figure>
+        </div>
+    </header>
+
+    <main>
+        <h1>Comment </h1>
+
+        <form action="" method="post">
+            <section class="section1">
+                <label for="trailName">Trail Name<span>*</span>: </label>
+                <select name="trailName" id="trailName" required>
+                    <option value="">--Select Trail--</option>
+                    <option value="trail1">Trail 1</option>
+                    <option value="trail2">Trail 2</option>
+                    <option value="trail3">Trail 3</option>
+                    <option value="trail4">Trail 4</option>
+                </select><br>
+
+                <label for="commentText">Comment Text: </label>
+                <textarea name="commentText" id="commentText" required></textarea><br>
+            </section>
+
+            <input type="submit" value="Submit">
+
+        </form>
+    </main>
+</body>
+
+</html>
