@@ -114,7 +114,7 @@
             <input type="file" id="photos" name="photos" multiple><br><br>
 
             <label for="notes">User Notes (optional):</label><br>
-            <textarea id="notes" name="notes" rows="4" cols="50" onblur="validateUserNotes()"></textarea><br><br>
+            <textarea id="notes" name="notes" rows="4" cols="50" onblur="validateNotes(this, getElementById('error2'))"></textarea><br><br>
             &nbsp;<span class="error-msg" id="error2"></span>
             </section>
             <div style="text-align: center;">

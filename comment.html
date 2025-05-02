@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Trail Approval </title>
     <link rel="stylesheet" href="css/style.css">
-
+    <title>Comment </title>
 </head>
+
 <body>
-    <script src="scripts/approvalStatus.js"></script>
     <header>
         <a href="index.html" id="website-logo"><img src="images/website_logo.png" alt="website logo"></a>
 
@@ -17,7 +17,7 @@
             <a href="searchTrail.html">Search</a>
             <a href="reviewTrail.html">Rating</a>
             <a href="addTrail.html">Add Trail</a>
-            <!-- <a href="comment.html">Comment</a> --> <!-- Removed -->
+            <a href="comment.html">Comment</a>
             <a href="adminTrailApproval.html">Trail Approval</a>
             <a href="userManagement.html">User Management</a>
             <a href="reportedContent.html">Reported Content</a>
@@ -38,27 +38,24 @@
     </header>
 
     <main>
-        <h1>Admin Trail Approval </h1>
-        <form>
+        <h1>Comment </h1>
+
+        <form action="" method="post">
             <section class="section1">
-            <label for="trailName">Trail Name <span>*</span></label>
-            <input type="text" id="trailName" name="trailName" required>
+                <label for="trailName">Trail Name<span>*</span>: </label>
+                <select name="trailName" id="trailName" required>
+                    <option value="">--Select Trail--</option>
+                    <option value="trail1">Trail 1</option>
+                    <option value="trail2">Trail 2</option>
+                    <option value="trail3">Trail 3</option>
+                    <option value="trail4">Trail 4</option>
+                </select><br>
 
-            <label for="editTrail">Edit Submitted Trail Data<span>*</span></label>
-            <textarea id="editTrail" name="ediTrail" rows="4" required></textarea>
-
-            <label for="approvalStatus">Approval Status<span>*</span></label>
-            <select id="approvalStatus" name="approvalStatus" required>
-                <option value="">-- Select Status--</option>
-                <option value="pending">Pending</option>
-                <option value="approved">Approved</option>
-                <option value="Rejected">Rejected</option>
-            </select>
-
-            <label for="adminComments">Admin Comments</label>
-            <textarea id="adminComments"></textarea>
+                <label for="commentText">Comment Text: </label>
+                <textarea name="commentText" id="commentText" required></textarea><br>
             </section>
-            <input type="submit" value="Send for Approval">
+
+            <input type="submit" value="Submit">
 
         </form>
     </main>
