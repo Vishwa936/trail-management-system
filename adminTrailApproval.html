@@ -59,7 +59,8 @@
 
             <span data-for = "approvalStatus" class = "error-msg"></span><br></br>
             <label for="adminComments">Admin Comments</label>
-            <textarea id="adminComments"></textarea>
+            <textarea id="adminComments" onblur = "validateNotes(this, getElementById('error4')  )"></textarea><br></br>
+                <span class = "error-msg" id = "error4"></span>
             </section>
             <input type="submit" value="Send for Approval">
 
