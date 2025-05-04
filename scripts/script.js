@@ -33,18 +33,31 @@ function checkFloatNumber(field) {
 
 // function for checking input value for [-90 to 90] format
 function checkLatLongFormat(field) {
-    var user_input = field.value;
+    var user_input = field.value.trim();
     var error_msg = document.querySelector(`.error-msg[data-for='${field.name}']`);
-    const input_values = user_input.split(" ");
-    var lat = input_values[0];
-    var to = input_values[1];
-    var long = input_values[2];
 
-    if (input_values.length == 3 && to == "to" && !isNaN(Number(lat)) && !isNaN(Number(long)) || user_input.length == 0) {
-        error_msg.innerHTML = "";
-        field.style.border = "none";
-    } else {
-        error_msg.innerHTML = "Please enter the GPS Coordinates in the format [-90 to 90]."
+    if (user_input.includes(",")) {
+      const input_values = user_input.split(",");
+      var lat = input_values[0];
+      var long = input_values[1];
+
+      if (input_values.length == 2 && !isNaN(Number(lat)) && !isNaN(Number(long))) {
+        if (lat <= 90 && lat >= -90 && long <= 180 && long >= -180) {
+          error_msg.innerHTML = "";
+          field.style.border = "none";
+        } else {
+          error_msg.innerHTML = "Please enter the latitude in the range [-90 to 90] and longitude in the range [-180 to 180]."
+          field.style.border = "1px solid red";
+        }
+      } else {
+        error_msg.innerHTML = "Please enter the GPS Coordinates in the format [latitude, longitude]."
+        field.style.border = "1px solid red";
+      } 
+    } else if (user_input.length == 0) {
+      error_msg.innerHTML = "";
+      field.style.border = "none";
+    }  else {
+        error_msg.innerHTML = "Please enter the GPS Coordinates in the format [latitude, longitude]."
         field.style.border = "1px solid red";
     }
 }
