@@ -63,10 +63,36 @@ List the **names** and **Student ID** for each team member.
 ### Installation and setup instructions.
 Detail any relevant instructions that the marker will need to follow to set up your Django project for marking.
 
-1.  Activate your terminal for venv and then use pip install -r requirements.txt
-2.
-3.
-4.
+1.  **Clone the Repository**
+   ```bash
+   git clone <your-repo-url>
+   cd <project-folder>
+```
+2. Create and activate Virtual environment
+### macOS
+```python
+python3 -m venv .venv
+source .venv/bin/activate
+```
+### Windows
+```python
+py -3 -m venv .venv
+.venv\scripts\activate
+```
+
+3. Install Dependencies
+```python
+pip install -r requirements.txt
+```
+4. Run Migrations (only needed once or when models change)
+```python
+python manage.py migrate
+5. Start the Development Server
+```python
+python manage.py runserver
+```
+
+```
 ----
 
 ### Brief user guide for using the application.
