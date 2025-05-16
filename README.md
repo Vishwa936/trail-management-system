@@ -84,11 +84,7 @@ py -3 -m venv .venv
 ```python
 pip install -r requirements.txt
 ```
-4. Run Migrations (only needed once or when models change)
-```python
-python manage.py migrate
-```
-5. Start the Development Server
+4. Start the Development Server
 ```python
 python manage.py runserver
 ```
