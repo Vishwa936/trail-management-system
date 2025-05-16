@@ -63,7 +63,7 @@ List the **names** and **Student ID** for each team member.
 ### Installation and setup instructions.
 Detail any relevant instructions that the marker will need to follow to set up your Django project for marking.
 
-1.  
+1.  Activate your terminal for venv and then use pip install -r requirements.txt
 2.
 3.
 4.
