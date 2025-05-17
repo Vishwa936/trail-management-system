@@ -9,3 +9,5 @@ def user_login(request):
     return render(request, 'app/userLogin.html')
 def user_register(request):
     return render(request, 'app/userRegistration.html')
+def user_profile(request):
+    return render(request,'app/userProfile.html')
