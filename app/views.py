@@ -5,3 +5,7 @@ def landing_page(request):
     return render(request, 'app/index.html')
 def add_trail(request):
     return render(request, 'app/addTrail.html')
+def user_login(request):
+    return render(request, 'app/userLogin.html')
+def user_register(request):
+    return render(request, 'app/userRegistration.html')

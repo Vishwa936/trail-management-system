@@ -1,65 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-  <meta charset="UTF-8">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>User Registration</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="scripts/script.js"></script>
-</head>
-
-<body>
-  <header>
-    <a href="index.html" id="website-logo"><img src="images/website_logo.png" alt="website logo"></a>
-
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="searchTrail.html">Search</a>
-      <a href="reviewTrail.html">Rating</a>
-      <a href="addTrail.html">Add Trail</a>
-      <a href="comment.html">Comment</a>
-      <a href="adminTrailApproval.html">Trail Approval</a>
-      <a href="userManagement.html">User Management</a>
-      <a href="reportedContent.html">Reported Content</a>
-  </nav>
-
-  <div>
-      <div id="loginSection">
-          <a href="userLogin.html" id="loginLink">Login</a>
-          <a href="userRegistration.html" id="registerLink">Register</a>
-      </div>
-      <figure>
-          <a href="userProfile.html" id="profileLink">
-              <img src="images/default-profile-pic.png" alt="profile picture">
-              <figcaption>Profile</figcaption>
-          </a>
-      </figure>
-  </div>
-  </header>
-
-  <main>
-    <h1>User Registration </h1>
-    <form id="loginForm" action="#" method="POST" onsubmit="return validateForm(this)" novalidate>
-      <section class="section1">
-      <!--Username-->
-      <label for="email"> Username/Email<span>*</span>:</label>
-      <input type="email" name="email" id="email"  required onblur="validateEmail()" onchange="validateEmail()">
-      <br><span id="emailError" class="error-msg"></span><br>
-      <!--Password-->
-      <label for="password">Password<span>*</span>:</label>
-      <input type="password" name="password" id="password" required onblur="validatePassword()" onchange="validatePassword()">
-      <br><span id="passwordError" class="error-msg"></span><br>
-      <!--Password Confirmation-->
-      <label for="confirmPassword">Confirm Password<span>*</span>:</label>
-      <input type="password" name="confirmPassword"  id="confirmPassword"   required onblur="validateConfirmPassword()" onchange="validateConfirmPassword()">
-      <br><span id="confirmPasswordError" class="error-msg"></span><br>
-      </section>
-      <input type="submit" value="Register">
-    </form>
-  </main>
-
-</body>
-
-</html>
+{% extends 'app/base.html' %}
+{% block title %}User Registration{% endblock %}
+{% block content %}
+  
+    <main>
+      <h1>User Registration </h1>
+      <form id="loginForm" action="#" method="POST" onsubmit="return validateForm(this)" novalidate>
+        <section class="section1">
+        <!--Username-->
+        <label for="email"> Username/Email<span>*</span>:</label>
+        <input type="email" name="email" id="email"  required onblur="validateEmail()" onchange="validateEmail()">
+        <br><span id="emailError" class="error-msg"></span><br>
+        <!--Password-->
+        <label for="password">Password<span>*</span>:</label>
+        <input type="password" name="password" id="password" required onblur="validatePassword()" onchange="validatePassword()">
+        <br><span id="passwordError" class="error-msg"></span><br>
+        <!--Password Confirmation-->
+        <label for="confirmPassword">Confirm Password<span>*</span>:</label>
+        <input type="password" name="confirmPassword"  id="confirmPassword"   required onblur="validateConfirmPassword()" onchange="validateConfirmPassword()">
+        <br><span id="confirmPasswordError" class="error-msg"></span><br>
+        </section>
+        <input type="submit" value="Register">
+      </form>
+    </main>
+{% endblock %}

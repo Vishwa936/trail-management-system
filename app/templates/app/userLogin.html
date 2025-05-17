@@ -1,43 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Login</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="scripts/script.js"></script>
-</head>
-
-<body>
-    <header>
-        <a href="index.html" id="website-logo"><img src="images/website_logo.png" alt="website logo"></a>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="searchTrail.html">Search</a>
-            <a href="reviewTrail.html">Rating</a>
-            <a href="addTrail.html">Add Trail</a>
-            <a href="comment.html">Comment</a>
-            <a href="adminTrailApproval.html">Trail Approval</a>
-            <a href="userManagement.html">User Management</a>
-            <a href="reportedContent.html">Reported Content</a>
-        </nav>
-
-        <div>
-            <div id="loginSection">
-                <a href="userLogin.html" id="loginLink">Login</a>
-                <a href="userRegistration.html" id="registerLink">Register</a>
-            </div>
-            <figure>
-                <a href="userProfile.html" id="profileLink">
-                    <img src="images/default-profile-pic.png" alt="profile picture">
-                    <figcaption>Profile</figcaption>
-                </a>
-            </figure>
-        </div>
-    </header>
-
+{% extends 'app/base.html' %}
+{% block title %}User Login{% endblock %}
+{% block content %}
     <main>
         <h1>User Login</h1>
         
@@ -50,7 +13,4 @@
             <input type="submit" value="Login">
         </form>
     </main>
-
-</body>
-
-</html>
+{% endblock %}
