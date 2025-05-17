@@ -1,22 +1,23 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{% static 'app/css/style.css' %}">
     <title>Home Page</title>
 </head>
 
 <body>
     <header>
-        <a href="index.html" id="website-logo"><img src="images/website_logo.png" alt="website logo"></a>
+        <a href="index.html" id="website-logo"><img src="{% static 'app/images/website_logo.png' %}" alt="website logo"></a>
 
         <nav>
             <a href="index.html">Home</a>
             <a href="searchTrail.html">Search</a>
             <a href="reviewTrail.html">Rating</a>
-            <a href="addTrail.html">Add Trail</a>
+            <a href="{% url 'add_trail' %}">Add Trail</a>
             <a href="comment.html">Comment</a>
             <a href="adminTrailApproval.html">Trail Approval</a>
             <a href="userManagement.html">User Management</a>
@@ -30,7 +31,7 @@
             </div>
             <figure>
                 <a href="userProfile.html" id="profileLink">
-                    <img src="images/default-profile-pic.png" alt="profile picture">
+                    <img src="{% static 'app/images/default-profile-pic.png' %}" alt="profile picture">
                     <figcaption>Profile</figcaption>
                 </a>
             </figure>
