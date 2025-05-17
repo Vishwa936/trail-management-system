@@ -11,3 +11,5 @@ def user_register(request):
     return render(request, 'app/userRegistration.html')
 def user_profile(request):
     return render(request,'app/userProfile.html')
+def user_management(request):
+    return render(request,'app/userManagement.html')
