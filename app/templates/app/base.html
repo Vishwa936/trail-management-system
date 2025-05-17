@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Go2Go{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'app/css/style.css' %}">
+    <script src="{% static 'app/js/script.js' %}"></script>
+</head>
+<body>
+    <header>
+        <a href="{% url 'landing_page' %}" id="website-logo">
+            <img src="{% static 'app/images/website_logo.png' %}" alt="website logo">
+        </a>
+
+        <nav>
+            <a href="{% url 'landing_page' %}">Home</a>
+            <a href="{% url 'add_trail' %}">Add Trail</a>
+            <!-- Add more links as needed -->
+        </nav>
+
+        <!--  Login/Register/Profile Section -->
+        <div>
+            <div id="loginSection">
+                <a href="userLogin.html" id="loginLink">Login</a>
+                <a href="userRegistration.html" id="registerLink">Register</a>
+            </div>
+            <figure>
+                <a href="userProfile.html" id="profileLink">
+                    <img src="{% static 'app/images/default-profile-pic.png' %}" alt="profile picture">
+                    <figcaption>Profile</figcaption>
+                </a>
+            </figure>
+        </div>
+    </header>
+
+    {% block content %}
+    <!-- This is where child pages will inject their content -->
+    {% endblock %}
+</body>
+</html>
