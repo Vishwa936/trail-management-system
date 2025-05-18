@@ -1,0 +1,37 @@
+{% extends 'app/base.html' %}
+{% block title %}User Management{% endblock %}
+{% block content %}
+  <main>
+    <h1>User Management </h1>
+    <form>
+        <section class="section1">
+        <label for="username">Username<span>*</span></label>
+        <input type="text" id="username" name="username" required>
+      
+
+      
+        <label for="status">User Status <span>*</span></label>
+        <select id="status" name="status" required>
+          <option value="">-- Select Status --</option>
+          <option value="active">Active</option>
+          <option value="suspended">Suspended</option>
+          <option value="banned">Banned</option>
+        </select>
+      
+
+      
+        <label for="reason">Reason for Suspension/Ban (Optional)</label>
+        <textarea id="reason" name="reason" rows="3"></textarea>
+      
+
+      
+        <label for="notes">Admin Notes (Optional)</label>
+        <textarea id="notes" name="notes" rows="3"></textarea>
+      </section>
+      
+
+      <input type="submit" value="Update user">
+
+    </form>
+  </main>
+{% endblock %}
