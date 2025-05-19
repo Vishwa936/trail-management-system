@@ -31,8 +31,8 @@ class Trail(models.Model):
 
 class TrailReview(models.Model):
     review_id = models.AutoField(primary_key=True)
-    trail_id = models.ForeignKey(Trail)
-    # reviewer_id = models.ForeignKey() Needs user table to exist for this
+    trail_id = models.ForeignKey(Trail, on_delete=models.CASCADE)
+    # reviewer_id = models.ForeignKey(, on_delete=models.CASCADE) Needs user table to exist for this
     rating  = models.CharField(choices=[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)])
-    comment = models.CharField()
+    comment = models.CharField(blank=True)
     date_posted = models.DateTimeField(auto_now_add=True)
