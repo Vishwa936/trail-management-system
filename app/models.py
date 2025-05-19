@@ -28,3 +28,11 @@ class Trail(models.Model):
     admin_comments = models.TextField(blank=True)
     date_submitted = models.DateTimeField(auto_now_add=True)
     # reviewed_by = Needs user table to exist for this
+
+class TrailReview(models.Model):
+    review_id = models.AutoField(primary_key=True)
+    trail_id = models.ForeignKey(Trail)
+    # reviewer_id = models.ForeignKey() Needs user table to exist for this
+    rating  = models.CharField(choices=[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)])
+    comment = models.CharField()
+    date_posted = models.DateTimeField(auto_now_add=True)
