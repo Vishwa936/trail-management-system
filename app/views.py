@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from .models import Trail
+from django.shortcuts import get_object_or_404
 
 # Create your views here.
 def landing_page(request):
@@ -18,12 +19,14 @@ def user_management(request):
 def search_trail(request):
     # Start with only approved trails
     trails = Trail.objects.filter(approval_status='Approved')
+
     # Read filters from GET request
     query = request.GET.get('q', '')
     difficulty = request.GET.get('difficulty', '')
     trail_type = request.GET.get('trail_type', '')
     min_distance = request.GET.get('min_distance', '')
     max_distance = request.GET.get('max_distance', '')
+
     # Apply filters
     if query:
         trails = trails.filter(name__icontains=query)
@@ -45,3 +48,6 @@ def search_trail(request):
         'count': trails.count()
     })
 
+def trail_detail(request, trail_id):
+    trail = get_object_or_404(Trail, pk=trail_id)
+    return render(request, 'app/trailDetail.html', {'trail': trail})

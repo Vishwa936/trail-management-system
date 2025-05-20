@@ -1,0 +1,28 @@
+{% extends 'app/base.html' %}
+{% block title %}{{ trail.name }} Details{% endblock %}
+
+{% block content %}
+<h1>{{ trail.name }}</h1>
+<p><strong>Location:</strong> {{ trail.location }}</p>
+<p><strong>Difficulty:</strong> {{ trail.difficulty_level }}</p>
+<p><strong>Trail Type:</strong> {{ trail.trail_type }}</p>
+<p><strong>Distance:</strong> {{ trail.distance }} km</p>
+<p><strong>Elevation Gain:</strong> {{ trail.elevation_gain }} m</p>
+<p><strong>Estimated Time:</strong> {{ trail.estimated_time }} hours</p>
+
+{% if trail.trail_conditions %}
+<p><strong>Conditions:</strong> {{ trail.trail_conditions }}</p>
+{% endif %}
+
+{% if trail.accessibility %}
+<p><strong>Accessibility:</strong> {{ trail.accessibility }}</p>
+{% endif %}
+
+{% if trail.user_notes %}
+<p><strong>Notes:</strong> {{ trail.user_notes }}</p>
+{% endif %}
+
+{% if trail.photo %}
+<img src="{{ trail.photo.url }}" alt="{{ trail.name }}" width="300">
+{% endif %}
+{% endblock %}

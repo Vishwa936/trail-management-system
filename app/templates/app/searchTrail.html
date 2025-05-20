@@ -53,7 +53,7 @@
 
 {% for trail in trails %}
 <div class="trail-card">
-  <h2>{{ trail.name }}</h2>
+  <h2><a href="{% url 'trail_detail' trail.trail_id %}">{{ trail.name }}</a></h2>
   <p><strong>Location:</strong> {{ trail.location }}</p>
   <p><strong>Difficulty:</strong> {{ trail.difficulty_level }}</p>
   <p><strong>Type:</strong> {{ trail.trail_type }}</p>
