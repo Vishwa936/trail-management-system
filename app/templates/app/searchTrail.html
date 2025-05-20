@@ -1,81 +1,56 @@
 <!--Name: Vishwa Raval Student_Id: 22083462-->
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'app/base.html' %}
+{% block title %}Search Trails{% endblock %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Review and Rate Trails </title>
-    <link rel="stylesheet" type="text/css" href="css/style.css">
-    <script src="scripts/script.js"></script>
-</head>
+{% block content %}
+<h1>Search for Trails</h1>
 
-<body>
-    <header>
-        <a href="index.html" id="website-logo"><img src="images/website_logo.png" alt="website logo"></a>
+<form method="get" action="{% url 'search_trail' %}">
+    <input type="text" name="q" placeholder="Enter trail name...">
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="searchTrail.html">Search</a>
-            <a href="reviewTrail.html">Rating</a>
-            <a href="addTrail.html">Add Trail</a>
-            <a href="comment.html">Comment</a>
-            <a href="adminTrailApproval.html">Trail Approval</a>
-            <a href="userManagement.html">User Management</a>
-            <a href="reportedContent.html">Reported Content</a>
-        </nav>
+    <label>Difficulty:</label>
+    <select name="difficulty">
+        <option value="Any">Any</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+    </select>
 
-        <div>
-            <div id="loginSection">
-                <a href="userLogin.html" id="loginLink">Login</a>
-                <a href="userRegistration.html" id="registerLink">Register</a>
-            </div>
-            <figure>
-                <a href="userProfile.html" id="profileLink">
-                    <img src="images/default-profile-pic.png" alt="profile picture">
-                    <figcaption>Profile</figcaption>
-                </a>
-            </figure>
-        </div>
-    </header>
+    <label>Trail Type:</label>
+    <select name="trail_type">
+        <option value="Any">Any</option>
+        <option value="Loop">Loop</option>
+        <option value="Out & Back">Out & Back</option>
+        <option value="Point-to-Point">Point-to-Point</option>
+    </select>
 
-    <main>
-        <h1>Search and Filter Trails</h1>
-        <form id="searchTrail" method="post" action="https://twaaut.cdms.westernsydney.edu.au/twainfo/form.asp">
-            <label for="trail_name">Trail Name (optional):</label>
-            <input type="text" id="trail_name" name="trail_name" placeholder="Enter trail name" onblur="checkAlphanumericEtc(this)"> <br>
-            <span data-for="trail_name" class="error-msg"></span> <br>
+    <label>Distance (km):</label>
+    <input type="number" name="min_distance" placeholder="Min" step="0.1">
+    <input type="number" name="max_distance" placeholder="Max" step="0.1">
 
-            <label for="location">Location (optional):</label>
-            <input type="text" id="location" name="location" placeholder="Enter location" onblur="checkAlphanumericEtc(this)"><br>
-            <span data-for="location" class="error-msg"></span><br>
+    <input type="submit" value="Search">
+</form>
 
-            <label for="difficulty">Difficulty Level (optional):</label>
-            <select id="difficulty" name="difficulty">
-                <option value="">--Level--</option>
-                <option value="Beginner">Beginner</option>
-                <option value="Intermediate">Intermediate</option>
-                <option value="Advanced">Advanced</option>
-            </select><br><br>
+<hr>
 
-            <label for="min_distance">Distance Range (km) (optional):</label>
-            <div>
-                <input type="number" id="min_distance" name="min_distance" placeholder="Min" min="0" step="0.1">
-                <input type="number" id="max_distance" name="max_distance" placeholder="Max" min="0" step="0.1">
-            </div><br><br>
+<h3>{{ count }} trail{{ count|pluralize }} found</h3>
 
-            <label for="trail_type">Trail Type (optional):</label>
-            <select id="trail_type" name="trail_type">
-                <option value="">--Trail Type--</option>
-                <option value="Loop">Loop</option>
-                <option value="Out & Back">Out & Back</option>
-                <option value="Point-to-Point">Point-to-Point</option>
-            </select><br><br>
-
-            <input type="submit" value="Search Trails">
-
-        </form>
-    </main>
-</body>
-
-</html>
+{% for trail in trails %}
+<div class="trail-card">
+    <h2>{{ trail.name }}</h2>
+    <p><strong>Location:</strong> {{ trail.location }}</p>
+    <p><strong>Difficulty:</strong> {{ trail.difficulty_level }}</p>
+    <p><strong>Type:</strong> {{ trail.trail_type }}</p>
+    <p><strong>Distance:</strong> {{ trail.distance }} km</p>
+    {% if trail.photo %}
+        <img src="{{ trail.photo.url }}" alt="{{ trail.name }}" width="200">
+    {% endif %}
+    {% if trail.user_notes %}
+        <p><strong>Notes:</strong> {{ trail.user_notes|truncatewords:20 }}</p>
+    {% endif %}
+</div>
+<hr>
+{% empty %}
+    <p>No trails match your search.</p>
+{% endfor %}
+{% endblock %}
