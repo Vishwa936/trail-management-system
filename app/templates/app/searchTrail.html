@@ -5,46 +5,47 @@
 {% block content %}
 <h1>Search for Trails</h1>
 
-<form method="get" action="{% url 'search_trail' %}">
-  <fieldset>
-    <legend>Trail Search Filters</legend>
+<form method="get" action="{% url 'search_trail' %}" style="font-size: 0.9em; max-width: 600px; margin: auto;">
+  <fieldset style="padding: 15px;">
+    <legend style="font-weight: bold;">Trail Search Filters</legend>
 
-    <div>
+    <div style="margin-bottom: 10px;">
       <label for="q">Trail Name:</label><br>
-      <input type="text" name="q" id="q" placeholder="Enter trail name...">
-    </div><br>
+      <input type="text" name="q" id="q" placeholder="Enter trail name..." style="width: 100%; padding: 4px;">
+    </div>
 
-    <div>
+    <div style="margin-bottom: 10px;">
       <label for="difficulty">Difficulty:</label><br>
-      <select name="difficulty" id="difficulty">
+      <select name="difficulty" id="difficulty" style="width: 100%; padding: 4px;">
         <option value="Any">Any</option>
         <option value="Beginner">Beginner</option>
         <option value="Intermediate">Intermediate</option>
         <option value="Advanced">Advanced</option>
       </select>
-    </div><br>
+    </div>
 
-    <div>
+    <div style="margin-bottom: 10px;">
       <label for="trail_type">Trail Type:</label><br>
-      <select name="trail_type" id="trail_type">
+      <select name="trail_type" id="trail_type" style="width: 100%; padding: 4px;">
         <option value="Any">Any</option>
         <option value="Loop">Loop</option>
         <option value="Out & Back">Out & Back</option>
         <option value="Point-to-Point">Point-to-Point</option>
       </select>
-    </div><br>
+    </div>
 
-    <div>
+    <div style="margin-bottom: 10px;">
       <label>Distance (km):</label><br>
-      Min: <input type="number" name="min_distance" placeholder="Min" step="0.1">
-      Max: <input type="number" name="max_distance" placeholder="Max" step="0.1">
-    </div><br>
+      <input type="number" name="min_distance" placeholder="Min" step="0.1" style="width: 48%; padding: 4px;">
+      <input type="number" name="max_distance" placeholder="Max" step="0.1" style="width: 48%; padding: 4px; float: right;">
+    </div>
 
-    <div>
-      <input type="submit" value="Search">
+    <div style="text-align: right; margin-top: 10px;">
+      <input type="submit" value="Search" style="padding: 5px 12px;">
     </div>
   </fieldset>
 </form>
+
 
 <hr>
 
