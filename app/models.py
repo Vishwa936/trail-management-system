@@ -23,11 +23,11 @@ class Trail(models.Model):
     photo = models.ImageField(upload_to='trail_photos/', blank=True)
     accessibility = MultiSelectField(choices=[('Wheelchair Accessible', 'Wheelchair Accessible'),('Child-Friendly', 'Child-Friendly'),('Dog-Friendly', 'Dog-Friendly'),('Permit Required', 'Permit Required')], blank=True)
     user_notes = models.TextField(blank=True)
-    # submitted_by = leaving it empty for now as it's related to User and that table is not built yet
+    # submitted_by = models.ForeignKey(User,on_delete=models.CASCADE,related_name='submitted_trails')
     approval_status = models.CharField(max_length=20, choices=APPROVAL_STATUS_CHOICES, default='Pending')
     admin_comments = models.TextField(blank=True)
     date_submitted = models.DateTimeField(auto_now_add=True)
-    # reviewed_by = Needs user table to exist for this
+    # reviewed_by = models.ForeignKey(User,null=True,blank=True,on_delete=models.SET_NULL,related_name='reviewed_trails')
 
 class TrailReview(models.Model):
     review_id = models.AutoField(primary_key=True)
