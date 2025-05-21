@@ -248,3 +248,10 @@ span {
   
   }
 /* form css end */
+
+/* trail reviews css start */
+.trailcomments {
+    background-color: #ccc;
+    margin-bottom: 10px;
+}
+/* trail reviews css end */
