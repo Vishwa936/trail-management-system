@@ -1,9 +1,10 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from .models import Trail, TrailReview
 from django.db.models import Avg
 from django.shortcuts import get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseForbidden
+from django.contrib.auth import authenticate, login, get_user_model
 
 
 # Create your views here.
@@ -15,8 +16,26 @@ def add_trail(request):
         return HttpResponseForbidden("Admins cannot submit trails.")
      else:
         return render(request, 'app/addTrail.html')
+User = get_user_model()
 def user_login(request):
+    if request.method == 'POST':
+        email = request.POST.get('email')
+        password = request.POST.get('password')
+
+        try:
+            user = User.objects.get(email=email)
+            user = authenticate(request, username=user.username, password=password)
+        except User.DoesNotExist:
+            user = None
+
+        if user:
+            login(request, user)
+            return redirect('user_profile' if not user.is_admin else 'user_management')
+        else:
+            return render(request, 'app/userLogin.html', {'error': 'Invalid email or password'})
+
     return render(request, 'app/userLogin.html')
+
 def user_register(request):
     return render(request, 'app/userRegistration.html')
 def user_profile(request):
