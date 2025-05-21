@@ -2,12 +2,19 @@ from django.shortcuts import render
 from .models import Trail, TrailReview
 from django.db.models import Avg
 from django.shortcuts import get_object_or_404
+from django.contrib.auth.decorators import login_required
+from django.http import HttpResponseForbidden
+
 
 # Create your views here.
 def landing_page(request):
     return render(request, 'app/index.html')
+@login_required
 def add_trail(request):
-    return render(request, 'app/addTrail.html')
+     if request.user.is_admin:
+        return HttpResponseForbidden("Admins cannot submit trails.")
+     else:
+        return render(request, 'app/addTrail.html')
 def user_login(request):
     return render(request, 'app/userLogin.html')
 def user_register(request):
