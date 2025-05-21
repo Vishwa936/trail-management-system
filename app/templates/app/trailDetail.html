@@ -25,4 +25,15 @@
 {% if trail.photo %}
 <img src="{{ trail.photo.url }}" alt="{{ trail.name }}" width="300">
 {% endif %}
+
+<h3>Reviews</h3>
+{% for trail in trails %}
+    <p><strong>Average Rating:</strong> {{ trail.avg_rating }} </p>
+    <div class="trailComments">
+        <p> {{ trail.comment }} </p>
+        <p><strong>Rating: </strong> {{ trail.rating }} </p>
+    </div>
+{% empty %}
+    <p>No reviews.</p>
+{% endfor %}
 {% endblock %}
