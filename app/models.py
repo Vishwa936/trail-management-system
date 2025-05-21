@@ -1,5 +1,7 @@
 from django.db import models
 from multiselectfield import MultiSelectField
+from django.contrib.auth.models import AbstractUser
+
 
 
 # Create your models here.
@@ -36,3 +38,11 @@ class TrailReview(models.Model):
     rating  = models.CharField(choices=[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)])
     comment = models.CharField(blank=True)
     date_posted = models.DateTimeField(auto_now_add=True)
+
+class User(AbstractUser):
+    account_status = models.BooleanField(default=True)
+    date_registered = models.DateTimeField(auto_now_add=True)
+    is_admin = models.BooleanField(default=False)  # You can also use is_staff if needed
+
+    def __str__(self):
+        return self.username
