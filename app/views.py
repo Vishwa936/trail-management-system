@@ -1,15 +1,21 @@
+from django.contrib import messages
 from django.shortcuts import redirect, render
 from .models import Trail, TrailReview
 from django.db.models import Avg
 from django.shortcuts import get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseForbidden
-from django.contrib.auth import authenticate, login, get_user_model
+from django.contrib.auth import authenticate, login, get_user_model, logout
 
 
 # Create your views here.
 def landing_page(request):
     return render(request, 'app/index.html')
+
+def user_logout(request):
+    logout(request)
+    return redirect('landing_page')
+
 @login_required
 def add_trail(request):
      if request.user.is_admin:
@@ -94,3 +100,44 @@ def add_review(request):
         )
 
     return render(request, 'trailDetail.html')
+
+@login_required
+def submit_trail(request):
+    if request.user.is_admin:
+        return HttpResponseForbidden("Admins cannot submit trails.")
+    if request.method == 'POST':
+        name = request.POST.get('trail_name')
+        location = request.POST.get('location')
+        gps = request.POST.get('gps')
+        start = request.POST.get('start_point')
+        end = request.POST.get('end_point')
+        distance = request.POST.get('distance')
+        elevation = request.POST.get('elevation')
+        difficulty = request.POST.get('difficulty')
+        trail_type = request.POST.get('trail_type')
+        time = request.POST.get('estimated_time')
+        notes = request.POST.get('notes')
+        trail_conditions = request.POST.getlist('conditions')
+        accessibility = request.POST.getlist('accessibility')
+
+        Trail.objects.create(
+            name=name,
+            location=location,
+            gps_coordinates=gps,
+            start_point=start,
+            end_point=end,
+            distance=distance,
+            elevation_gain=elevation,
+            difficulty_level=difficulty,
+            trail_type=trail_type,
+            estimated_time=time,
+            trail_conditions=trail_conditions,
+            accessibility=accessibility,
+            user_notes=notes,
+            submitted_by=request.user,
+            approval_status='Pending'
+        )
+        messages.success(request, "Trail submitted successfully and is pending approval.")
+        return redirect('search_trail')
+    else:
+        return redirect('add_trail')
