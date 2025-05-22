@@ -37,7 +37,7 @@ class TrailReview(models.Model):
     review_id = models.AutoField(primary_key=True)
     trail = models.ForeignKey(Trail, on_delete=models.CASCADE,related_name='reviews') # This will let you use trail.reviews.all()
     reviewer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,related_name='trail_reviews') 
-    rating  = models.CharField(choices=[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)])
+    rating  = models.IntegerField(choices=[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)])
     comment = models.TextField(blank=True)
     date_posted = models.DateTimeField(auto_now_add=True)
 

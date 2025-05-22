@@ -77,14 +77,9 @@ def search_trail(request):
 
 def trail_detail(request, trail_id):
     trail = get_object_or_404(Trail, pk=trail_id)
-    return render(request, 'app/trailDetail.html', {'trail': trail})
-
-def trail_reviews(request, trail_id):
-    review = get_object_or_404(TrailReview, fk=trail_id)
-
-    avg_rating = review.ratings.aggregate(Avg('rating'))['rating_avg']
-
-    return render(request, 'app/trailDetail.html', {'review': review, 'avg_rating': avg_rating,})
+    reviews = TrailReview.objects.filter(trail=trail)
+    avg_rating = reviews.aggregate(Avg('rating'))['rating_avg']
+    return render(request, 'app/trailDetail.html', {'trail': trail, 'reviews': reviews, 'avg_rating': avg_rating})
 
 def add_review(request):
     if request.method == 'POST':

@@ -48,11 +48,13 @@
     <input type="submit" value="Submit Review">
 </form>
 
+<p><strong>Average Rating:</strong> {% if trail.avg_rating %} {{ trail.avg_rating }} {% else %} No ratings yet {% endif %} </p>
 {% for review in reviews %}
-    <p><strong>Average Rating:</strong> {{ review.avg_rating }} </p>
     <div class="trailComments">
         <p> {{ review.comment }} </p>
         <p><strong>Rating: </strong> {{ review.rating }} </p>
+        <p><strong>Posted by:</strong> {{ review.reviewer.username }} </p>
+        <p><strong>Date posted:</strong> {{ review.date_posted }} </p>
     </div>
 {% empty %}
     <p>No reviews.</p>
