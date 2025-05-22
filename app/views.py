@@ -87,19 +87,23 @@ def trail_detail(request, trail_id):
     avg_rating = reviews.aggregate(Avg('rating'))['rating__avg']
     return render(request, 'app/trailDetail.html', {'trail': trail, 'reviews': reviews, 'avg_rating': avg_rating})
 
-def add_review(request):
+def add_review(request, trail_id):
     if request.method == 'POST':
         rating = request.POST.get('rating')
         review_comment = request.POST.get('review_comment')
+        trail_id = Trail.objects.get(pk=trail_id)
+        reviewer_id = request.user
 
         # add validation
 
         TrailReview.objects.create(
             rating = rating,
-            review_comment = review_comment
+            review_comment = review_comment,
+            trail_id = trail_id,
+            reviewer_id = reviewer_id
         )
 
-        return render(request, 'trailDetail.html')
+        return render(request, 'trailDetail.html', {'trail_id': trail_id})
 
 @login_required
 def submit_trail(request):
