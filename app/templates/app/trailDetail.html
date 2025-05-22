@@ -29,7 +29,7 @@
 <h3>Reviews</h3>
 
 {% if user.is_authenticated and not user.is_admin %}
-<form id="reviewTrail" method="post" action="{% url 'add_review' %}" style="font-size: 0.9em; margin: auto; width: fit-content; padding: 20px;">
+<form id="reviewTrail" method="post" action="{% url 'add_review' trail.trail_id %}" style="font-size: 0.9em; margin: auto; width: fit-content; padding: 20px;">
     {% csrf_token %}
     <div class="rating-group">
         <legend style="margin: 0;">Rating<span>*</span>:</legend>
@@ -55,7 +55,7 @@
 {% endif %}
 {% for review in reviews %}
 <div class="trailComments">
-        <p><strong>Rating: </strong> {{ trail.rating }} </p>
+        <p><strong>Rating: </strong> {{ review.rating }} </p>
         <p> {{ review.comment }} </p>
         <p><em>Posted by {{ review.reviewer.username }} on {{ review.date_posted|date:"M d, Y" }}</em></p>
         
