@@ -11,5 +11,10 @@ urlpatterns = [
     path('user-management', views.user_management, name='user_management'),
     path('search/', views.search_trail, name='search_trail'),
     path('trail/<int:trail_id>/', views.trail_detail, name='trail_detail'),
-    path('trail-review/', views.add_review, name='add_review'),
+    path('submit-trail/', views.submit_trail, name='submit_trail'),
+    path('logout/', views.user_logout, name='logout'),
+
+
+
+    
 ]

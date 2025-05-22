@@ -52,12 +52,12 @@
 <p><strong>Average Rating:</strong> {{ avg_rating|floatformat:1 }} / 5 </p>
 {% endif %}
 {% for review in reviews %}
-    <div class="trailComments">
+<div class="trailComments">
+        <p><strong>Rating: </strong> {{ trail.rating }} </p>
         <p> {{ review.comment }} </p>
-        <p><strong>Rating: </strong> {{ review.rating }} </p>
-        <p><strong>Posted by:</strong> {{ review.reviewer.username }} </p>
-        <p><strong>Date posted:</strong> {{ review.date_posted }} </p>
-    </div>
+        <p><em>Posted by {{ review.reviewer.username }} on {{ review.date_posted|date:"M d, Y" }}</em></p>
+        
+</div>
 {% empty %}
     <p>No reviews.</p>
 {% endfor %}

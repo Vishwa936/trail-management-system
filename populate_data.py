@@ -36,6 +36,17 @@ def populate_data():
             'is_admin': False,
         }
     )
+    user3, _ = User.objects.get_or_create(
+        username= 'admin',
+        defaults={
+            'first_name': 'Admin',
+            'last_name': 'User',
+            'email': 'admin@example.com',
+            'password': make_password('admin123'),
+            'account_status': True,
+            'is_admin': True,
+        }
+    )
 
     # --- TRAILS ---
     trail1 = Trail.objects.create(
