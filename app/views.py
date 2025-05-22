@@ -83,14 +83,23 @@ def search_trail(request):
 
 def trail_detail(request, trail_id):
     trail = get_object_or_404(Trail, pk=trail_id)
-    return render(request, 'app/trailDetail.html', {'trail': trail})
+    reviews = TrailReview.objects.filter(trail=trail)
+    avg_rating = reviews.aggregate(Avg('rating'))['rating_avg']
+    return render(request, 'app/trailDetail.html', {'trail': trail, 'reviews': reviews, 'avg_rating': avg_rating})
 
-def trail_reviews(request, trail_id):
-    trail = get_object_or_404(TrailReview, fk=trail_id)
+def add_review(request):
+    if request.method == 'POST':
+        rating = request.POST.get('rating')
+        review_comment = request.POST.get('review_comment')
 
-    avg_rating = trail.ratings.aggregate(Avg('rating'))['rating_avg']
+        # add validation
 
-    return render(request, 'app/trailDetail.html', {'trail': trail, 'avg_rating': avg_rating,})
+        TrailReview.objects.create(
+            rating = rating,
+            review_comment = review_comment
+        )
+
+    return render(request, 'trailDetail.html')
 
 @login_required
 def submit_trail(request):
@@ -132,4 +141,3 @@ def submit_trail(request):
         return redirect('search_trail')
     else:
         return redirect('add_trail')
-
