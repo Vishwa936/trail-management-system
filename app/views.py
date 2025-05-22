@@ -93,17 +93,27 @@ def add_review(request, trail_id):
         review_comment = request.POST.get('review_comment')
         trail_id = Trail.objects.get(pk=trail_id)
         reviewer_id = request.user
+        error = None
 
-        # add validation
+        if not rating:
+            error = "Please provide your rating."
 
-        TrailReview.objects.create(
-            rating = rating,
-            review_comment = review_comment,
-            trail_id = trail_id,
-            reviewer_id = reviewer_id
-        )
+        if error:
+            return render(request, 'app/trailDetail', {
+                'error': error,
+                'radio_invalid': True
+            })
+        else:
+            TrailReview.objects.create(
+                rating = rating,
+                review_comment = review_comment,
+                trail_id = trail_id,
+                reviewer_id = reviewer_id
+            )
+        
+        return redirect('app/trailDetail')
 
-        return render(request, 'trailDetail.html', {'trail_id': trail_id})
+    return render(request, 'trailDetail.html', {'trail_id': trail_id})
 
 @login_required
 def submit_trail(request):
