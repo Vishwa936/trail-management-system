@@ -1,5 +1,6 @@
 <!--Name: Vishwa Raval Student_Id: 22083462-->
 {% extends 'app/base.html' %}
+{% load static %}
 {% block title %}Search Trails{% endblock %}
 
 {% block content %}
@@ -64,17 +65,25 @@
   <div class="trail-card">
     <a href="{% url 'trail_detail' trail.trail_id %}">
       <h2>{{ trail.name }}</h2>
-      <p><strong>Location:</strong> {{ trail.location }}</p>
-      <p><strong>Difficulty:</strong> {{ trail.difficulty_level }}</p>
-      <p><strong>Type:</strong> {{ trail.trail_type }}</p>
-      <p><strong>Distance:</strong> {{ trail.distance }} km</p>
+      <div class="trails-container">
+        <div class="trail-card-details">
       {% if trail.photo %}
         <img src="{{ trail.photo.url }}" alt="{{ trail.name }}" width="200">
+      {% else %}
+        <img src="{% static 'app/images/trail_no-image.png' %}" alt="no image available" width="200" style="opacity: 0.5;">
       {% endif %}
-      {% if trail.user_notes %}
-        <p><strong>Notes:</strong> {{ trail.user_notes|truncatewords:20 }}</p>
-      {% endif %}
-      </a>
+    </div>
+      <div class="trail-card-details">
+        <p><strong>Location:</strong> {{ trail.location }}</p>
+        <p><strong>Difficulty:</strong> {{ trail.difficulty_level }}</p>
+        <p><strong>Type:</strong> {{ trail.trail_type }}</p>
+        <p><strong>Distance:</strong> {{ trail.distance }} km</p>
+        {% if trail.user_notes %}
+          <p><strong>Notes:</strong> {{ trail.user_notes|truncatewords:20 }}</p>
+        {% endif %}
+      </div>
+    </div>
+    </a>
   </div>
   <hr>
   {% empty %}

@@ -283,9 +283,12 @@ span {
 }
 
 .trail-card {
-    width: calc(50% - 20px);
     border: 3.5px solid #0086b3;
     padding: 20px;
+}
+
+.trail-card, .trail-card-details {
+    width: calc(50% - 20px);
 }
 
 @media (max-width: 768px) {
