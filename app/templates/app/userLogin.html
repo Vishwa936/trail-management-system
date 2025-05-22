@@ -4,7 +4,8 @@
     <main>
         <h1>User Login</h1>
         
-        <form  id="userLogin" method="post" action="https://twaaut.cdms.westernsydney.edu.au/twainfo/form.asp" onsubmit="return validateForm(this);" novalidate>
+        <form  id="userLogin" method="post" action="{% url 'login' %}" onsubmit="return validateForm(this);" novalidate>
+            {% csrf_token %}
             <section class="section1">
             <label for="email">Username/Email<span>*</span>:</label>
             <input type="email" id="email" name="email" required>
