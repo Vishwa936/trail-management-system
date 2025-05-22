@@ -1,8 +1,18 @@
 {% extends 'app/base.html' %}
+{% load static %}
 {% block title %}{{ trail.name }} Details{% endblock %}
 
 {% block content %}
 <h1>{{ trail.name }}</h1>
+<div class="trail-details">
+    <div class="trail-card-details trail-img">
+        {% if trail.photo %}
+            <img src="{{ trail.photo.url }}" alt="{{ trail.name }}">
+        {% else %}
+            <img src="{% static 'app/images/trail_no-image.png' %}" alt="no image available" style="opacity: 0.5;">
+        {% endif %}
+    </div>
+<div class="trail-card-details">
 <p><strong>Location:</strong> {{ trail.location }}</p>
 <p><strong>Difficulty:</strong> {{ trail.difficulty_level }}</p>
 <p><strong>Trail Type:</strong> {{ trail.trail_type }}</p>
@@ -21,12 +31,10 @@
 {% if trail.user_notes %}
 <p><strong>Notes:</strong> {{ trail.user_notes }}</p>
 {% endif %}
+</div>
+</div><br><br>
 
-{% if trail.photo %}
-<img src="{{ trail.photo.url }}" alt="{{ trail.name }}" width="300">
-{% endif %}
-
-<h3>Reviews</h3>
+<h2 style="background-color: #e6f9ff; padding: 15px; border-top: 3.5px solid #0086b3;">Reviews</h2>
 
 {% if user.is_authenticated and not user.is_admin %}
 <form id="reviewTrail" method="post" action="{% url 'add_review' %}" style="font-size: 0.9em; margin: auto; width: fit-content; padding: 20px;">
@@ -51,14 +59,13 @@
 {% endif %}
 
 {% if avg_rating %}
-<p><strong>Average Rating:</strong> {{ avg_rating|floatformat:1 }} / 5 </p>
+<p style="text-align: center;"><strong>Average Rating:</strong> {{ avg_rating|floatformat:1 }} / 5 </p>
 {% endif %}
 {% for review in reviews %}
 <div class="trailComments">
         <p><strong>Rating: </strong> {{ trail.rating }} </p>
         <p> {{ review.comment }} </p>
         <p><em>Posted by {{ review.reviewer.username }} on {{ review.date_posted|date:"M d, Y" }}</em></p>
-        
 </div>
 {% empty %}
     <p>No reviews.</p>

@@ -178,7 +178,6 @@ nav a:hover {
 /* form css start */
 form {
     background-color: #e6f9ff;
-    /* background-color: #f2f2f2; */
     padding: 30px;
     margin: auto;
     width: 80%;
@@ -297,3 +296,21 @@ span {
     }
 }
 /* trail search display css end */
+
+/* trail details display css start */
+.trail-details {
+    background-color: #e6f9ff;
+    padding: 30px;
+    margin: auto;
+    width: 60%;
+    border-radius: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.trail-img img {
+    width: 65%;
+    height: auto;
+}
+/* trail details display css end */
