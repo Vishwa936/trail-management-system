@@ -37,12 +37,20 @@
                 <a href="{% url 'register' %}" id="registerLink">Register</a>
                 {% endif %}
             </div>
+            {% if user.is_authenticated %}
             <figure>
                 <a href="{% url 'user_profile' %}" id="profileLink">
                     <img src="{% static 'app/images/default-profile-pic.png' %}" alt="profile picture">
-                    <figcaption>Profile</figcaption>
+                    <figcaption>
+                        {% if user.username %}
+                            {{ user.username }}
+                        {% else %}
+                            Profile
+                        {% endif %}
+                    </figcaption>
                 </a>
             </figure>
+            {% endif %}
         </div>
     </header>
 
