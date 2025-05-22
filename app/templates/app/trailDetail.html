@@ -63,9 +63,9 @@
 {% endif %}
 {% for review in reviews %}
 <div class="trailComments">
-        <p><strong>Rating: </strong> {{ trail.rating }} </p>
-        <p> {{ review.comment }} </p>
-        <p><em>Posted by {{ review.reviewer.username }} on {{ review.date_posted|date:"M d, Y" }}</em></p>
+    <p><em>Posted by {{ review.reviewer.username }} on {{ review.date_posted|date:"M d, Y" }}</em></p>
+    <p><strong>Rating: </strong> {{ review.rating }} </p>
+    <p> {{ review.comment }} </p>
 </div>
 {% empty %}
     <p>No reviews.</p>

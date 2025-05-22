@@ -266,13 +266,6 @@ span {
   }
 /* form css end */
 
-/* trail reviews css start */
-.trailcomments {
-    background-color: #ccc;
-    margin-bottom: 10px;
-}
-/* trail reviews css end */
-
 /* trail search display css start */
 .trails-container {
     display: flex;
@@ -312,5 +305,13 @@ span {
 .trail-img img {
     width: 65%;
     height: auto;
+}
+
+.trailComments {
+    border: 3.5px solid #0086b3;
+    padding: 10px;
+    margin: auto;
+    margin-bottom: 20px;
+    width: 60%;
 }
 /* trail details display css end */
