@@ -86,7 +86,7 @@ def add_review(request):
         rating = request.POST.get('rating')
         review_comment = request.POST.get('review_comment')
 
-        # add validation
+        # add validation here
 
         TrailReview.objects.create(
             rating = rating,
