@@ -80,8 +80,22 @@ def trail_detail(request, trail_id):
     return render(request, 'app/trailDetail.html', {'trail': trail})
 
 def trail_reviews(request, trail_id):
-    trail = get_object_or_404(TrailReview, fk=trail_id)
+    review = get_object_or_404(TrailReview, fk=trail_id)
 
-    avg_rating = trail.ratings.aggregate(Avg('rating'))['rating_avg']
+    avg_rating = review.ratings.aggregate(Avg('rating'))['rating_avg']
 
-    return render(request, 'app/trailDetail.html', {'trail': trail, 'avg_rating': avg_rating,})
+    return render(request, 'app/trailDetail.html', {'review': review, 'avg_rating': avg_rating,})
+
+def add_review(request):
+    if request.method == 'POST':
+        rating = request.POST.get('rating')
+        review_comment = request.POST.get('review_comment')
+
+        # add validation
+
+        TrailReview.objects.create(
+            rating = rating,
+            review_comment = review_comment
+        )
+
+    return render(request, 'trailDetail.html')

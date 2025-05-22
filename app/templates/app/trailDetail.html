@@ -27,11 +27,32 @@
 {% endif %}
 
 <h3>Reviews</h3>
-{% for trail in trails %}
-    <p><strong>Average Rating:</strong> {{ trail.avg_rating }} </p>
+
+<form id="reviewTrail" method="post" action="{% url 'add_review' %}" style="font-size: 0.9em; margin: auto; width: fit-content; padding: 20px;">
+    {% csrf_token %}
+    <div class="rating-group">
+        <legend style="margin: 0;">Rating<span>*</span>:</legend>
+        <div class="rating">
+            <input type="radio" name="rating" id="star5" value="5" required><label for="star5">★</label>
+            <input type="radio" name="rating" id="star4" value="4"><label for="star4">★</label>
+            <input type="radio" name="rating" id="star3" value="3"><label for="star3">★</label>
+            <input type="radio" name="rating" id="star2" value="2"><label for="star2">★</label>
+            <input type="radio" name="rating" id="star1" value="1"><label for="star1">★</label>
+        </div>
+    </div><br><br>
+    <div>
+        <label for="review_comment">Review Comment:</label><br>
+        <textarea id="review_comment" name="review_comment" rows="4" cols="40" placeholder="Share your experience..." style="width: auto;"></textarea><br><br>
+    </div>
+
+    <input type="submit" value="Submit Review">
+</form>
+
+{% for review in reviews %}
+    <p><strong>Average Rating:</strong> {{ review.avg_rating }} </p>
     <div class="trailComments">
-        <p> {{ trail.comment }} </p>
-        <p><strong>Rating: </strong> {{ trail.rating }} </p>
+        <p> {{ review.comment }} </p>
+        <p><strong>Rating: </strong> {{ review.rating }} </p>
     </div>
 {% empty %}
     <p>No reviews.</p>
