@@ -4,6 +4,14 @@
 
 {% block content %}
 <h1>Search for Trails</h1>
+{% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li>{{ message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
 
 <form method="get" action="{% url 'search_trail' %}" style="font-size: 0.9em; max-width: 600px; margin: auto;">
   <fieldset style="padding: 15px;">

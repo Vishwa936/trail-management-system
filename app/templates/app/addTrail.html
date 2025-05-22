@@ -6,7 +6,8 @@
 {% block content %}
     <main>
         <h1>Add Trail </h1>
-        <form id="addTrail" method="post" action="https://twaaut.cdms.westernsydney.edu.au/twainfo/form.asp" onsubmit="return validateForm(this);" novalidate>
+        <form id="addTrail" method="post" action="{% url 'submit_trail' %}" enctype="multipart/form-data" onsubmit="return validateForm(this);" novalidate>
+            {% csrf_token %}
             <section class="section1">
             <label for="trail_name">Trail Name<span>*</span>:</label>
             <input type="text" id="trail_name" name="trail_name" required onblur="checkAlphanumericEtc(this)" onchange="checkAlphanumericEtc(this)"><br>
