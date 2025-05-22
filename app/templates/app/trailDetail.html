@@ -28,6 +28,7 @@
 
 <h3>Reviews</h3>
 
+{% if user.is_authenticated and not user.is_admin %}
 <form id="reviewTrail" method="post" action="{% url 'add_review' %}" style="font-size: 0.9em; margin: auto; width: fit-content; padding: 20px;">
     {% csrf_token %}
     <div class="rating-group">
@@ -47,6 +48,7 @@
 
     <input type="submit" value="Submit Review">
 </form>
+{% endif %}
 
 {% if avg_rating %}
 <p><strong>Average Rating:</strong> {{ avg_rating|floatformat:1 }} / 5 </p>
