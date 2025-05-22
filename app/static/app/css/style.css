@@ -273,3 +273,24 @@ span {
     margin-bottom: 10px;
 }
 /* trail reviews css end */
+
+/* trail search display css start */
+.trails-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+
+.trail-card {
+    width: calc(50% - 20px);
+    border: 3.5px solid #0086b3;
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    .trail-card {
+        width: 100%;
+    }
+}
+/* trail search display css end */

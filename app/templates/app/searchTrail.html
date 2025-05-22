@@ -59,22 +59,26 @@
 
 <h3>{{ count }} trail{{ count|pluralize }} found</h3>
 
-{% for trail in trails %}
-<div class="trail-card">
-  <h2><a href="{% url 'trail_detail' trail.trail_id %}">{{ trail.name }}</a></h2>
-  <p><strong>Location:</strong> {{ trail.location }}</p>
-  <p><strong>Difficulty:</strong> {{ trail.difficulty_level }}</p>
-  <p><strong>Type:</strong> {{ trail.trail_type }}</p>
-  <p><strong>Distance:</strong> {{ trail.distance }} km</p>
-  {% if trail.photo %}
-    <img src="{{ trail.photo.url }}" alt="{{ trail.name }}" width="200">
-  {% endif %}
-  {% if trail.user_notes %}
-    <p><strong>Notes:</strong> {{ trail.user_notes|truncatewords:20 }}</p>
-  {% endif %}
+<div class="trails-container">
+  {% for trail in trails %}
+  <div class="trail-card">
+    <a href="{% url 'trail_detail' trail.trail_id %}">
+      <h2>{{ trail.name }}</h2>
+      <p><strong>Location:</strong> {{ trail.location }}</p>
+      <p><strong>Difficulty:</strong> {{ trail.difficulty_level }}</p>
+      <p><strong>Type:</strong> {{ trail.trail_type }}</p>
+      <p><strong>Distance:</strong> {{ trail.distance }} km</p>
+      {% if trail.photo %}
+        <img src="{{ trail.photo.url }}" alt="{{ trail.name }}" width="200">
+      {% endif %}
+      {% if trail.user_notes %}
+        <p><strong>Notes:</strong> {{ trail.user_notes|truncatewords:20 }}</p>
+      {% endif %}
+      </a>
+  </div>
+  <hr>
+  {% empty %}
+    <p>No trails match your search.</p>
+  {% endfor %}
 </div>
-<hr>
-{% empty %}
-  <p>No trails match your search.</p>
-{% endfor %}
 {% endblock %}
