@@ -178,7 +178,6 @@ nav a:hover {
 /* form css start */
 form {
     background-color: #e6f9ff;
-    /* background-color: #f2f2f2; */
     padding: 30px;
     margin: auto;
     width: 80%;
@@ -267,9 +266,52 @@ span {
   }
 /* form css end */
 
-/* trail reviews css start */
-.trailcomments {
-    background-color: #ccc;
-    margin-bottom: 10px;
+/* trail search display css start */
+.trails-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
 }
-/* trail reviews css end */
+
+.trail-card {
+    border: 3.5px solid #0086b3;
+    padding: 20px;
+}
+
+.trail-card, .trail-card-details {
+    width: calc(50% - 20px);
+}
+
+@media (max-width: 768px) {
+    .trail-card {
+        width: 100%;
+    }
+}
+/* trail search display css end */
+
+/* trail details display css start */
+.trail-details {
+    background-color: #e6f9ff;
+    padding: 30px;
+    margin: auto;
+    width: 60%;
+    border-radius: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.trail-img img {
+    width: 65%;
+    height: auto;
+}
+
+.trailComments {
+    border: 3.5px solid #0086b3;
+    padding: 10px;
+    margin: auto;
+    margin-bottom: 20px;
+    width: 60%;
+}
+/* trail details display css end */
