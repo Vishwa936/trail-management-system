@@ -16,8 +16,12 @@
 
         <nav>
             <a href="{% url 'landing_page' %}">Home</a>
+            {% if user.is_authenticated and not user.is_admin %}
             <a href="{% url 'add_trail' %}">Add Trail</a>
+            {% endif %}
+            {% if user.is_authenticated and user.is_admin %}
             <a href="{% url 'user_management' %}">User Management</a>
+            {% endif %}
             <a href="{% url 'search_trail' %}">Search</a>
 
             <!-- Add more links as needed -->
@@ -26,8 +30,12 @@
         <!--  Login/Register/Profile Section -->
         <div>
             <div id="loginSection">
+                {% if user.is_authenticated %}
+                <a href="{% url 'logout' %}" id="logoutLink">Logout</a>
+                {% else %}
                 <a href="{% url 'login' %}" id="loginLink">Login</a>
                 <a href="{% url 'register' %}" id="registerLink">Register</a>
+                {% endif %}
             </div>
             <figure>
                 <a href="{% url 'user_profile' %}" id="profileLink">

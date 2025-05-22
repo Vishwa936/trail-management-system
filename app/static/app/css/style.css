@@ -102,6 +102,24 @@ header img {
     border: 3px solid #e6f9ff;
     text-decoration: underline;
 }
+#logoutLink {
+    padding: 10px;
+    border-radius: 20px;
+    margin: auto;
+    font-weight: 600;
+    background-color: #0086b3;
+    color: #e6f9ff;
+    border: 3px solid #0086b3;
+}
+
+#logoutLink:hover {
+    opacity: 0.8;
+    background-color: #e6f9ff;
+    color: #0086b3;
+    border: 3px solid #0086b3;
+    text-decoration: underline;
+}
+
 /* header css end */
 
 /* navigation css start */
