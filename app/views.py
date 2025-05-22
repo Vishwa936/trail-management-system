@@ -90,7 +90,11 @@ def trail_reviews(request, trail_id):
 
     avg_rating = trail.ratings.aggregate(Avg('rating'))['rating_avg']
 
+
+        # add validation here
+
     return render(request, 'app/trailDetail.html', {'trail': trail, 'avg_rating': avg_rating,})
+
 
 @login_required
 def submit_trail(request):
