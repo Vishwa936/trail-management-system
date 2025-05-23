@@ -96,11 +96,14 @@ python manage.py runserver
 - index.html
 
 #### Main web pages and their purpose
-
+- userLogin.html, userRegistration.html
+ - Purpose: 
 - searchTrail.html
-  - Purpose: lets users and admin search for trails and from there, select a trail to view the details on a separate page.
+  - Purpose: lets users and admin search for trails and from there, select a trail to view the details on a separate page(trailDetail.html).
 - addTrail.html
   - Purpose: allows registered users to add a trail to the website. When submitted, the trail is stored as pending trail.
+- reviewTrail.html
+  - Purpose: 
 - adminTrailApproval.html
   - Purpose: admins can edit submitted trails and either approve them, allowing it to display to other users, or disapprove.
 ----
