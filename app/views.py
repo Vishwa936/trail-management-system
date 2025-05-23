@@ -203,7 +203,7 @@ def add_review(request, trail_id):
     if request.method == 'POST':
         rating = request.POST.get('rating')
         review_comment = request.POST.get('review_comment')
-        trail_id = Trail.objects.get(pk=trail_id)
+        trail = Trail.objects.get(pk=trail_id)
         reviewer_id = request.user
         error = None
 
@@ -218,14 +218,14 @@ def add_review(request, trail_id):
         else:
             TrailReview.objects.create(
                 rating = rating,
-                review_comment = review_comment,
-                trail_id = trail_id,
-                reviewer_id = reviewer_id
+                comment = review_comment,
+                trail = trail.trail_id,
+                reviewer = reviewer_id
             )
         
         return redirect('app/trailDetail')
 
-    return render(request, 'trailDetail.html', {'trail_id': trail_id})
+    return render(request, 'trailDetail.html', {'trail_id': trail.trail_id})
 
 @login_required
 def submit_trail(request):

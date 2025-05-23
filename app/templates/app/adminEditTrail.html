@@ -4,7 +4,7 @@
 
 {% block content %}
  <h1>Edit Trail </h1>
-        <form id="editTrail" method="post" action="{% url 'edit_trail' %}" enctype="multipart/form-data" novalidate>
+        <form id="editTrail" method="post" action="{% url 'edit_trail' trail.trail_id %}" enctype="multipart/form-data" novalidate>
             {% csrf_token %}
             <section class="section1">
             <label for="trail_name">Trail Name<span>*</span>:</label>
