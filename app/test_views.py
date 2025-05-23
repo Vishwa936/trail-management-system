@@ -158,3 +158,50 @@ class UserRegisterViewTests(TestCase):
         })
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Email already registered.")
+
+class SearchTrailViewTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.user = get_user_model().objects.create_user(
+            username='testuser',
+            email='test@example.com',
+            password='testpass123'
+        )
+
+        # Create trails
+        self.trail1 = Trail.objects.create(
+            name='Ocean Walk',
+            location='Coastal',
+            distance=5,
+            elevation_gain=100,
+            difficulty_level='Beginner',
+            trail_type='Loop',
+            estimated_time=1.5,
+            approval_status='Approved',
+            submitted_by=self.user
+        )
+        self.trail2 = Trail.objects.create(
+            name='Mountain Climb',
+            location='Highlands',
+            distance=10,
+            elevation_gain=500,
+            difficulty_level='Advanced',
+            trail_type='Out & Back',
+            estimated_time=4,
+            approval_status='Pending',
+            submitted_by=self.user
+        )
+
+    def test_search_view_status_code(self):
+        response = self.client.get(reverse('search_trail'))
+        self.assertEqual(response.status_code, 200)
+
+    def test_search_only_approved_trails(self):
+        response = self.client.get(reverse('search_trail'))
+        self.assertContains(response, 'Ocean Walk')
+        self.assertNotContains(response, 'Mountain Climb')
+
+    def test_search_by_name(self):
+        response = self.client.get(reverse('search_trail'), {'q': 'ocean'})
+        self.assertContains(response, 'Ocean Walk')
+        self.assertNotContains(response, 'Mountain Climb')
