@@ -38,7 +38,7 @@ def user_login(request):
 
         if user:
             login(request, user)
-            return redirect('user_profile' if not user.is_admin else 'admin_landing')
+            return redirect('search_trail' if not user.is_admin else 'admin_landing')
         else:
             return render(request, 'app/userLogin.html', {'error': 'Invalid email or password'})
 
