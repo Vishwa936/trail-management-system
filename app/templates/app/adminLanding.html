@@ -1,4 +1,5 @@
 {% extends 'app/base.html' %}
+{% load static %}
 {% block title %}Admin Dashboard{% endblock %}
 
 {% block content %}
@@ -12,35 +13,33 @@
 <br>
 
 {% if pending_trails %}
-    <div class="trail-card">
-        {% for trail in pending_trails %}
-        <div >
-            <h3>{{ trail.name }}</h3>
-            <h4><strong>Location:</strong> {{ trail.location }}</h4>
 
-            <div>
-                <!-- Approve -->
-                <form method="post" action="{% url 'approve_trail' trail.trail_id %}">
-                    {% csrf_token %}
-                    <button type="submit" class="btn btn-approve">✔ Approve</button>
-                </form>
-
-                <!-- Reject -->
-                <form method="post" action="{% url 'reject_trail' trail.trail_id %}">
-                    {% csrf_token %}
-                    <textarea name="rejection_reason" placeholder="Reason for rejection..." required></textarea>
-                    <button type="submit" class="btn btn-reject">✖ Reject</button>
-                </form>
-
-                <!-- Delete -->
-                <form method="post" action="{% url 'delete_trail' trail.trail_id %}">
-                    {% csrf_token %}
-                    <button type="submit" class="btn btn-delete">🗑 Delete</button>
-                </form>
-            </div>
-        </div>
-        {% endfor %}
+<div class="trails-container">
+  {% for trail in pending_trails %}
+  <div class="trail-card">
+    <a href="{% url 'edit_trail' trail.trail_id %}">
+      <h2>{{ trail.name }}</h2>
+      <div class="trails-container">
+        <div class="trail-card-details">
+      {% if trail.photo %}
+        <img src="{{ trail.photo.url }}" alt="{{ trail.name }}" width="200">
+      {% else %}
+        <img src="{% static 'app/images/trail_no-image.png' %}" alt="no image available" width="200" style="opacity: 0.5;">
+      {% endif %}
     </div>
+      <div class="trail-card-details">
+        <p><strong>Posted by:</strong> {{trail.submitted_by_id.username}} </p>
+        <p><strong>Date Posted:</strong> {{trail.date_submitted}} </p>
+      </div>
+    </div>
+    </a>
+  </div>
+  <hr>
+  {% empty %}
+    <p>No trails match your search.</p>
+  {% endfor %}
+</div>
+
 {% else %}
     <p>No pending trails found.</p>
 {% endif %}

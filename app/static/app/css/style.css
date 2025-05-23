@@ -209,10 +209,21 @@ label {
     width: 40%;
 }
 
-input[type="submit"] {
+input[type="submit"], button[type="submit"] {
     width: auto;
     background-color: #0086b3;
     color: #e6f9ff;
+}
+
+button[type="submit"] {
+    padding: 10px;
+    border-radius: 0.5rem;
+    margin-top: 15px;
+}
+
+button[type="submit"]:hover {
+    cursor: pointer;
+    background-color: #0086b398;
 }
 
 .error-msg {
