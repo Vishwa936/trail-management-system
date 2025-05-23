@@ -17,7 +17,7 @@
         {% csrf_token %}
         <section class="section1">
         <!--Username-->
-        <label for="email"> Username/Email<span>*</span>:</label>
+        <label for="email">Email<span>*</span>:</label>
         <input type="email" name="email" id="email"  required onblur="validateEmail()" onchange="validateEmail()">
         <br><span id="emailError" class="error-msg"></span><br>
         <!--Password-->

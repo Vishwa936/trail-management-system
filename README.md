@@ -37,16 +37,16 @@ The Outdoor Adventure & Hike Tracker is a web-based platform designed for outdoo
 ### User Access and Permissions
 - **Guest Users**: Can view trail information, reviews, and ratings.
 - **Registered Users**:
-- Add new trails.
-- Submit reviews and photos.
-- Manage personal profile (view activity history, achievements).
-- Receive trail recommendations.
-- Like/dislike reviews.
+  - Add new trails.
+  - Submit reviews and photos.
+  - Manage personal profile (view activity history, achievements).
+  - Receive trail recommendations.
+  - Like/dislike reviews.
 
 - **Admin Users**:
-- Approve or reject new trail submissions.
-- Review and moderate reported content (spam, offensive comments, etc.).
-- Manage user accounts (e.g., suspend users if necessary).
+  - Approve or reject new trail submissions.
+  - Review and moderate reported content (spam, offensive comments, etc.).
+  - Manage user accounts (e.g., suspend users if necessary).
 ### Group Name: PAR Group-15
 
 
@@ -84,7 +84,13 @@ py -3 -m venv .venv
 ```python
 pip install -r requirements.txt
 ```
-4. Start the Development Server
+4. Set Up Database
+```python
+python manage.py makemigrations
+python manage.py migrate
+python populate_data.py
+```
+5. Start the Development Server
 ```python
 python manage.py runserver
 ```
@@ -97,15 +103,24 @@ python manage.py runserver
 
 #### Main web pages and their purpose
 
--
--
--
+- searchTrail.html
+  - Purpose: lets users and admin search for trails and from there, select a trail to view the details on a separate page.
+- addTrail.html
+  - Purpose: allows registered users to add a trail to the website. When submitted, the trail is stored as pending trail.
+- adminTrailApproval.html
+  - Purpose: admins can edit submitted trails and either approve them, allowing it to display to other users, or disapprove.
 ----
 
 #### User credentials and their associated roles.
 Ensure that the passwords are listed in **plain text**. All users that you have created in your database **must** be included.
 
--
--
--
+- John Doe:
+  - Email: john@example.com
+  - Password: john123
+- Sarah Smith:
+  - Email: sarah@example.com
+  - Password: sarah123
+- Admin User:
+  - Email: admin@example.com
+  - Password: admin123
 ----
