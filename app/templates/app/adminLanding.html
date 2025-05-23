@@ -28,8 +28,8 @@
       {% endif %}
     </div>
       <div class="trail-card-details">
-        <p><strong>Posted by:</strong> {{trail.submitted_by_id.username}} </p>
-        <p><strong>Date Posted:</strong> {{trail.date_submitted}} </p>
+        <p><strong>Posted by:</strong> {{trail.submitted_by.username}} </p>
+        <p><strong>Date Posted:</strong> {{trail.date_submitted|date:"D, d M Y H:i"}} </p>
       </div>
     </div>
     </a>

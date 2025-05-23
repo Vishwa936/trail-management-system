@@ -192,13 +192,13 @@ def edit_trail(request, trail_id):
         trail.accessibility = request.POST.getlist('accessibility')
         trail.save()
 
-        return redirect('trail_detail', trail_id=trail.id)
+        return redirect('trail_detail',{'trail': trail})
 
     return render(request, 'app/adminEditTrail.html', {'trail': trail})
 
 @login_required
 def add_review(request, trail_id):
-    trail = Trail.objects.get(pk=trail_id)
+  
 
     if request.method == 'POST':
         rating = request.POST.get('rating')
@@ -219,13 +219,14 @@ def add_review(request, trail_id):
             TrailReview.objects.create(
                 rating = rating,
                 comment = review_comment,
-                trail = trail.trail_id,
+                trail = trail,
                 reviewer = reviewer_id
             )
         
-        return redirect('app/trailDetail')
+        return redirect('trail_detail', trail_id=trail.pk)
 
-    return render(request, 'trailDetail.html', {'trail_id': trail.trail_id})
+
+    return render(request, 'trailDetail.html', {'trail': trail})
 
 @login_required
 def submit_trail(request):
