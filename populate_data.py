@@ -45,6 +45,8 @@ def populate_data():
             'password': make_password('admin123'),
             'account_status': True,
             'is_admin': True,
+            'is_staff': True,
+            'is_superuser': True,
         }
     )
 

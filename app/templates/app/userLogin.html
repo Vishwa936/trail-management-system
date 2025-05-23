@@ -3,6 +3,14 @@
 {% block content %}
     <main>
         <h1>User Login</h1>
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
         
         <form  id="userLogin" method="post" action="{% url 'login' %}" onsubmit="return validateForm(this);" novalidate>
             {% csrf_token %}
