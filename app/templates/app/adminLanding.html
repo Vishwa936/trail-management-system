@@ -1,0 +1,47 @@
+{% extends 'app/base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h1>Pending Trails for Approval</h1>
+
+<form method="get" action="{% url 'admin_landing' %}" class="admin-search">
+    <input type="text" name="q" placeholder="Search trail by name" value="{{ query }}">
+    <button type="submit">Search</button>
+</form>
+
+<br>
+
+{% if pending_trails %}
+    <div class="trail-card">
+        {% for trail in pending_trails %}
+        <div >
+            <h3>{{ trail.name }}</h3>
+            <h4><strong>Location:</strong> {{ trail.location }}</h4>
+
+            <div>
+                <!-- Approve -->
+                <form method="post" action="{% url 'approve_trail' trail.trail_id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-approve">✔ Approve</button>
+                </form>
+
+                <!-- Reject -->
+                <form method="post" action="{% url 'reject_trail' trail.trail_id %}">
+                    {% csrf_token %}
+                    <textarea name="rejection_reason" placeholder="Reason for rejection..." required></textarea>
+                    <button type="submit" class="btn btn-reject">✖ Reject</button>
+                </form>
+
+                <!-- Delete -->
+                <form method="post" action="{% url 'delete_trail' trail.trail_id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-delete">🗑 Delete</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No pending trails found.</p>
+{% endif %}
+{% endblock %}

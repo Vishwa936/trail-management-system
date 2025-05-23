@@ -5,7 +5,16 @@
   
     <main>
       <h1>User Registration </h1>
-      <form id="loginForm" action="#" method="POST" onsubmit="return validateForm(this)" novalidate>
+      {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <form id="loginForm" action="{% url 'register' %}" method="POST" onsubmit="return validateForm(this)" novalidate>
+        {% csrf_token %}
         <section class="section1">
         <!--Username-->
         <label for="email"> Username/Email<span>*</span>:</label>
