@@ -17,8 +17,6 @@ urlpatterns = [
     path('admin-landing/', views.admin_landing, name='admin_landing'),
     path('trail/<int:trail_id>/approve/', views.approve_trail, name='approve_trail'),
     path('trail/<int:trail_id>/reject/', views.reject_trail, name='reject_trail'),
-    # path('trail/<int:trail_id>/edit/', views.edit_trail, name='edit_trail'),
+    path('trail/<int:trail_id>/edit/', views.edit_trail, name='edit_trail'),
     path('trail/<int:trail_id>/delete/', views.delete_trail, name='delete_trail'),
-
-
 ]

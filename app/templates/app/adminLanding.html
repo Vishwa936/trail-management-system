@@ -17,7 +17,7 @@
 <div class="trails-container">
   {% for trail in pending_trails %}
   <div class="trail-card">
-    <a href="{% url 'trail_detail' trail.trail_id %}">
+    <a href="{% url 'edit_trail' trail.trail_id %}">
       <h2>{{ trail.name }}</h2>
       <div class="trails-container">
         <div class="trail-card-details">
