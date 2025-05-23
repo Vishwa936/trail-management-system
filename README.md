@@ -37,16 +37,16 @@ The Outdoor Adventure & Hike Tracker is a web-based platform designed for outdoo
 ### User Access and Permissions
 - **Guest Users**: Can view trail information, reviews, and ratings.
 - **Registered Users**:
-- Add new trails.
-- Submit reviews and photos.
-- Manage personal profile (view activity history, achievements).
-- Receive trail recommendations.
-- Like/dislike reviews.
+  - Add new trails.
+  - Submit reviews and photos.
+  - Manage personal profile (view activity history, achievements).
+  - Receive trail recommendations.
+  - Like/dislike reviews.
 
 - **Admin Users**:
-- Approve or reject new trail submissions.
-- Review and moderate reported content (spam, offensive comments, etc.).
-- Manage user accounts (e.g., suspend users if necessary).
+  - Approve or reject new trail submissions.
+  - Review and moderate reported content (spam, offensive comments, etc.).
+  - Manage user accounts (e.g., suspend users if necessary).
 ### Group Name: PAR Group-15
 
 
