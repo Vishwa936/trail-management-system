@@ -28,10 +28,6 @@ The Outdoor Adventure & Hike Tracker is a web-based platform designed for outdoo
 
 - **Trail Search & Filters**: Search by trail name or apply filters such as location, distance, and difficulty.
 
-- **Personalised Recommendations**: Suggestions based on user preferences, past activities, and popular trails.
-
-- **Achievement Badges**: Earn badges such as "First Hike Logged" or "Mountain Climber".
-
 - **Trail Discovery**: Users can browse and explore trails without needing an account.
 
 ### User Access and Permissions
@@ -39,14 +35,12 @@ The Outdoor Adventure & Hike Tracker is a web-based platform designed for outdoo
 - **Registered Users**:
   - Add new trails.
   - Submit reviews and photos.
-  - Manage personal profile (view activity history, achievements).
-  - Receive trail recommendations.
   - Like/dislike reviews.
 
 - **Admin Users**:
   - Approve or reject new trail submissions.
   - Review and moderate reported content (spam, offensive comments, etc.).
-  - Manage user accounts (e.g., suspend users if necessary).
+  
 ### Group Name: PAR Group-15
 
 
@@ -61,7 +55,7 @@ List the **names** and **Student ID** for each team member.
 ----  
 
 ### Installation and setup instructions.
-Detail any relevant instructions that the marker will need to follow to set up your Django project for marking.
+
 
 1.  **Clone the Repository**
    ```bash
