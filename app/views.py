@@ -32,15 +32,17 @@ def user_login(request):
 
         try:
             user = User.objects.get(email=email)
+            # Authenticate using username (not email)
             user = authenticate(request, username=user.username, password=password)
+            if user:
+                login(request, user)
+                return redirect('search_trail' if not user.is_admin else 'admin_landing')
+            else:
+                messages.error(request, 'Incorrect password. Please try again.')
+                return redirect('login')
         except User.DoesNotExist:
-            user = None
-
-        if user:
-            login(request, user)
-            return redirect('search_trail' if not user.is_admin else 'admin_landing')
-        else:
-            return render(request, 'app/userLogin.html', {'error': 'Invalid email or password'})
+            messages.error(request, 'No account found with that email.')
+            return redirect('login')
 
     return render(request, 'app/userLogin.html')
 
