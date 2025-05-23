@@ -219,6 +219,7 @@ def submit_trail(request):
         difficulty = request.POST.get('difficulty')
         trail_type = request.POST.get('trail_type')
         time = request.POST.get('estimated_time')
+        photo = request.FILES.get('photos')
         notes = request.POST.get('notes')
         trail_conditions = request.POST.getlist('conditions')
         accessibility = request.POST.getlist('accessibility')
@@ -236,6 +237,7 @@ def submit_trail(request):
             estimated_time=time,
             trail_conditions=trail_conditions,
             accessibility=accessibility,
+            photo=photo ,
             user_notes=notes,
             submitted_by=request.user,
             approval_status='Pending'
