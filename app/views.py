@@ -173,6 +173,29 @@ def trail_detail(request, trail_id):
     avg_rating = reviews.aggregate(Avg('rating'))['rating__avg']
     return render(request, 'app/trailDetail.html', {'trail': trail, 'reviews': reviews, 'avg_rating': avg_rating})
 
+def edit_trail(request, trail_id):
+    trail = get_object_or_404(Trail, pk=trail_id)
+
+    if request.method == 'POST':
+        trail.name = request.POST.get('name')
+        trail.location = request.POST.get('location')
+        trail.gps_coordinates = request.POST.get('gps')
+        trail.start_point = request.POST.get('start_point')
+        trail.end_point = request.POST.get('end_point')
+        trail.distance = request.POST.get('distance')
+        trail.elevation_gain = request.POST.get('elevation')
+        trail.difficulty_level = request.POST.get('difficulty')
+        trail.trail_type = request.POST.get('trail_type')
+        trail.estimated_time = request.POST.get('estimated_time')
+        trail.user_notes = request.POST.get('notes')
+        trail.trail_conditions = request.POST.getlist('conditions')
+        trail.accessibility = request.POST.getlist('accessibility')
+        trail.save()
+
+        return redirect('trail_detail', trail_id=trail.id)
+
+    return render(request, 'app/adminEditTrail.html', {'trail': trail})
+
 @login_required
 def add_review(request, trail_id):
     trail = Trail.objects.get(pk=trail_id)

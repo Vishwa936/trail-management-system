@@ -15,6 +15,7 @@
 
 
 <form method="get" action="{% url 'search_trail' %}" style="font-size: 0.9em; max-width: 600px; margin: auto;">
+  {% csrf_token %}
   <fieldset style="padding: 15px;">
     <legend style="font-weight: bold;">Trail Search Filters</legend>
 

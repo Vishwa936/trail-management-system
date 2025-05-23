@@ -1,0 +1,96 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block title %} Edit {{ trail.name }}{% endblock %}
+
+{% block content %}
+ <h1>Edit Trail </h1>
+        <form id="editTrail" method="post" action="{% url 'edit_trail' %}" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            <section class="section1">
+            <label for="trail_name">Trail Name<span>*</span>:</label>
+            <input type="text" id="trail_name" name="trail_name" required onblur="checkAlphanumericEtc(this)" onchange="checkAlphanumericEtc(this)" value="{{trail.name}}"><br>
+            <span data-for="trail_name" class="error-msg"></span><br>
+
+            <label for="location">Location<span>*</span>:</label>
+            <input type="text" id="location" name="location" required onblur="checkAlphanumericEtc(this)" onchange="checkAlphanumericEtc(this)" value="{{trail.location}}"><br>
+            <span data-for="location" class="error-msg"></span><br>
+
+            <label for="gps">GPS Coordinates (optional):</label>
+            <input type="text" id="gps" name="gps" placeholder="[latitude, longitude]" onblur="checkLatLongFormat(this)" onchange="checkLatLongFormat(this)" value="{{trail.gps_coordinates}}">
+            <p id="gpsFormatMsg">Enter GPS coordinates in the format (latitude, longitude). <br> Latitude must be between -90 and 90, and longitude between -180 and 180.</p>
+            <span data-for="gps" class="error-msg"></span><br><br>
+
+            <label for="start_point">Trail Start Point (optional):</label>
+            <input type="text" id="start_point" name="start_point" onblur="checkAlphanumericEtc(this)" onchange="checkAlphanumericEtc(this)" value="{{trail.start_point}}"><br>
+            <span data-for="start_point" class="error-msg"></span><br>
+
+            <label for="end_point">Trail End Point (optional):</label>
+            <input type="text" id="end_point" name="end_point" onblur="checkAlphanumericEtc(this)" onchange="checkAlphanumericEtc(this)" value="{{trail.end_point}}"><br>
+            <span data-for="end_point" class="error-msg"></span><br>
+
+            <label for="distance">Distance (km)<span>*</span>:</label>
+            <input type="number" id="distance" name="distance" min="0" required onblur="checkFloatNumber(this)" onchange="checkFloatNumber(this)" value="{{trail.distance}}"><br>
+            <span data-for="distance" class="error-msg"></span><br>
+
+            <label for="elevation">Elevation Gain (m)<span>*</span>:</label>
+            <input type="number" id="elevation" name="elevation" min="0" required onblur="checkFloatNumber(this)" onchange="checkFloatNumber(this)" value="{{trail.elevation_gain}}"><br>
+            <span data-for="elevation" class="error-msg"></span><br>
+            </section>
+            <section class="section1">
+            <label for="difficulty">Difficulty Level<span>*</span>:</label>
+            <select id="difficulty" name="difficulty" required onblur="validateSelect(this)">
+                <option value="">--Level--</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+            </select><span style="color: black; font-weight: 100; font-style: italic;"> {{trail.difficulty_level}}</span><br><br>
+            <span data-for="difficulty" class="error-msg"></span><br><br>
+
+            <label for="trail_type">Trail Type<span>*</span>:</label>
+            <select id="trail_type" name="trail_type" required onblur="validateSelect(this)">
+                <option value="">--Trail Type--</option>
+                <option value="Loop">Loop</option>
+                <option value="Out & Back">Out & Back</option>
+                <option value="Point-to-Point">Point-to-Point</option>
+            </select><span style="color: black; font-weight: 100; font-style: italic;"> {{trail.trail_type}}</span><br><br>
+            <span data-for="trail_type"  class="error-msg"></span><br><br>
+
+            <label for="estimated_time">Estimated Time (hours)<span>*</span>:</label>
+            <input type="number" id="estimated_time" name="estimated_time" required onblur="validateTime(this,getElementById('timeError'))" value="{{trail.estimated_time}}"><br><br>
+            &nbsp;
+            <span class="error-msg" id="timeError"></span><br><br>
+
+            <label>Trail Conditions (optional):</label><br>
+            <input type="checkbox" name="conditions" value="Muddy"> Muddy
+            <input type="checkbox" name="conditions" value="Rocky"> Rocky
+            <input type="checkbox" name="conditions" value="Icy"> Icy
+            <input type="checkbox" name="conditions" value="Snowy"> Snowy
+            <input type="checkbox" name="conditions" value="Dry"> Dry
+            <input type="checkbox" name="conditions" value="Wet"> Wet
+            <input type="checkbox" name="conditions" value="Hilly"> Hilly
+            <input type="checkbox" name="conditions" value="Steep"> Steep
+            <span style="color: black; font-weight: 100; font-style: italic;"> {{trail.trail_conditions}}</span><br><br>
+
+            <label>Accessibility Information (optional):</label><br>
+            <input type="checkbox" name="accessibility" value="Wheelchair Accessible"> Wheelchair Accessible
+            <input type="checkbox" name="accessibility" value="Child-Friendly"> Child-Friendly
+            <input type="checkbox" name="accessibility" value="Dog-Friendly"> Dog-Friendly
+            <input type="checkbox" name="accessibility" value="Permit Required"> Permit Required
+            <span style="color: black; font-weight: 100; font-style: italic;"> {{trail.accessibility}}</span><br><br>
+
+            <label for="photos">Upload Photos (optional):</label>
+            <input type="file" id="photos" name="photos" multiple><br><br>
+
+            <label for="notes">User Notes (optional):</label><br>
+            <textarea id="notes" name="notes" rows="4" cols="50" onblur="validateNotes(this, getElementById('error2'))" value="{{trail.user_notes}}"></textarea><br><br>
+            &nbsp;<span class="error-msg" id="error2"></span>
+            </section>
+            <div style="text-align: center;">
+                <button type="submit" class="btn btn-approve" formaction="{% url 'approve_trail' trail.trail_id %}">✔ Approve</button>
+                <button type="submit" class="btn btn-reject" formaction="{% url 'reject_trail' trail.trail_id %}">✖ Reject</button>
+                <button type="submit" class="btn btn-delete" formaction="{% url 'delete_trail' trail.trail_id %}">🗑 Delete</button>
+            </div>
+        </form>
+{% endblock %}
+
+ <!-- This comment was added so as to make a pull request -->
