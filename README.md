@@ -46,12 +46,12 @@ The Outdoor Adventure & Hike Tracker is a web-based platform designed for outdoo
 
 
 ### Group Member List:
-List the **names** and **Student ID** for each team member.
 
-1. **Student 1**: Meerab Khan, Student Id: 22175817
-2. **Student 2**: Vishwa Raval, Student Id: 22083462
-3. **Student 3**: Favour Tom, Student Id: 22110922
-4. **Student 4**: Chansi Chauhan, Student Id: 22138707
+
+1. **Student 1**: 
+2. **Student 2**: Vishwa Raval
+3. **Student 3**: 
+4. **Student 4**: 
 ----  
 
 ### Installation and setup instructions.
